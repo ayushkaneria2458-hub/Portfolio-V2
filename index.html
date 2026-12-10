@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Ayush Kaneria — Computer science student at SRM University Sonepat building web applications, UI/UX systems, and thoughtful digital products.">
+  <title>Ayush Kaneria — Portfolio</title>
+  <link rel="icon" type="image/png" href="./assets/favicon.png?v=8">
+  <link rel="shortcut icon" type="image/png" href="./assets/favicon.png?v=8">
+  <link rel="apple-touch-icon" href="./assets/favicon.png?v=8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&family=Caprasimo&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link href="https://db.onlinewebfonts.com/c/53955962e852cbe2537077d0be4c19fe?family=Rushblade+Demo" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+  <!-- Portfolio Boot Sequence Loader -->
+  <div class="loader-overlay" id="frontLoader" role="status" aria-live="polite" aria-label="Loading portfolio">
+    <div class="loader-scanlines" aria-hidden="true"></div>
+    <div class="loader-grid-overlay" aria-hidden="true"></div>
+
+    <header class="loader-header">
+      <div class="loader-brand">
+        <span class="loader-system-tag">J.A.R.V.I.S.</span>
+        <span class="loader-version-tag">// PORTFOLIO V2.0</span>
+      </div>
+    </header>
+
+    <div class="loader-main">
+      <p class="loader-pre-title" id="loaderPreTitle"></p>
+      <h1 class="loader-title">
+        <span id="loaderTypedText"></span><span class="loader-cursor" aria-hidden="true">_</span>
+      </h1>
+
+      <div class="loader-status-wrap" id="loaderStatusWrap">
+        <div class="loader-status-msg" id="loaderStatusMsg">INITIALIZING SYSTEM...</div>
+
+        <div class="loader-progress-track">
+          <div class="loader-progress-bar" id="loaderProgressBar"></div>
+          <span class="loader-percent" id="loaderPercent">0%</span>
+        </div>
+
+        <div class="loader-terminal-logs" id="loaderTerminalLogs"></div>
+      </div>
+    </div>
+
+    <footer class="loader-footer">
+      <span>React</span>
+      <span>Next.js</span>
+      <span>Node.js</span>
+      <span>Python</span>
+      <span>LangChain</span>
+      <span>Tailwind CSS</span>
+      <span>MongoDB</span>
+      <span>Git</span>
+    </footer>
+  </div>
+
+  <!-- Subtle Scroll Progress Hairline -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Floating Architectural Top Pill Bar (Viewport Fixed · Reveals on Scroll Up) -->
+  <header class="hero-pill-nav" id="heroPillNav">
+    <a href="#top" class="pill-brand">Ayush Kaneria</a>
+    <nav class="pill-links" aria-label="Quick sections">
+      <a href="#project">Work</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skill</a>
+      <a href="#music">Music</a>
+    </nav>
+    <a href="#connect" class="pill-cta">
+      <span>Let's talk</span>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 17 17 7" />
+        <path d="M7 7h10v10" />
+      </svg>
+    </a>
+  </header>
+
+  <!-- Main Portfolio Canvas (Black Background After Loader) -->
+  <main class="portfolio-main" id="portfolioMain" aria-hidden="true">
+    <!-- 01 · Full-Viewport Leandro Puca Inspired Hero -->
+    <section class="editorial-hero lp-hero" id="top" aria-labelledby="heroName">
+      <!-- Top Editorial Row -->
+      <div class="lp-topbar">
+        <a href="#top" class="lp-brand">AYUSH KANERIA</a>
+        <nav class="lp-nav" aria-label="Primary hero navigation">
+          <a href="#project">Work</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skill</a>
+          <a href="#music">Piano</a>
+          <a href="#connect">Contact</a>
+        </nav>
+      </div>
+
+      <!-- Right-Side Dotted Portrait Bleeding Into Dark Canvas -->
+      <div class="lp-portrait-stage hero-portrait-wrap" id="heroPortrait">
+        <img src="./assets/ayush-portrait.png" alt="Ayush Kaneria dotted halftone studio portrait"
+          class="hero-portrait-img">
+      </div>
+
+      <!-- Left-Aligned Monumental Interactive Dot-Matrix Wordmark -->
+      <div class="lp-stage hero-stage" id="heroStage">
+        <h1 class="lp-dot-heading" id="heroName" aria-label="Ayush Kaneria">
+          <canvas id="heroDotCanvas" class="lp-dot-canvas" role="img" aria-label="AYUSH KANERIA"></canvas>
+        </h1>
+      </div>
+
+      <!-- Bottom 4-Column Editorial Strip -->
+      <div class="lp-bottom-grid">
+        <p class="lp-statement">
+          A DEVELOPER WHO <span class="lp-accent">BUILDS</span><br>WHAT HE DESIGNS
+        </p>
+        <p class="lp-bio">
+          Computer science student and builder. Exploring AI, Data Science, and full-stack web craft in real code.
+        </p>
+        <p class="lp-meta">
+          Based in India. SRM University Sonepat &amp; Webytes developer.
+        </p>
+      </div>
+    </section>
+
+    <div class="portfolio-shell">
+      <!-- 01 · Career Journey — Timeline & Milestones -->
+      <section class="chapter chapter-timeline reveal-block" id="about" aria-labelledby="aboutHeading">
+        <div class="timeline-header reveal-item">
+          <span class="timeline-eyebrow">CAREER JOURNEY</span>
+          <h2 class="timeline-heading" id="aboutHeading">Timeline &amp; <span
+              class="timeline-heading-accent">Milestones</span></h2>
+        </div>
+
+        <div class="timeline-track reveal-item">
+          <div class="timeline-spine" aria-hidden="true"></div>
+
+          <!-- Row 1: Webytes Developer + Webytes Logo (from Photo 2 & Photo 4) -->
+          <div class="timeline-row">
+            <article class="timeline-card timeline-card-detail">
+              <div class="timeline-card-top">
+                <h3 class="timeline-role">Developer</h3>
+                <span class="timeline-date-pill">2026 – Present</span>
+              </div>
+              <p class="timeline-org">Webytes</p>
+              <ul class="timeline-bullets">
+                <li>Building responsive full-stack web interfaces, design systems, and interactive UI flows</li>
+                <li>Collaborating with student developers on real-world web engineering and product builds</li>
+                <li>Turning ideas from an empty screen into thoughtful, production-ready applications</li>
+              </ul>
+            </article>
+
+            <div class="timeline-node-col" aria-hidden="true">
+              <span class="timeline-node"></span>
+            </div>
+
+            <div class="timeline-card timeline-card-logo">
+              <img src="assets/webytes-logo.png" alt="Webytes logo" class="timeline-logo-img" />
+            </div>
+          </div>
+
+          <!-- Row 2: Compact Milestone -->
+          <div class="timeline-row timeline-row-compact">
+            <div class="timeline-spacer"></div>
+
+            <div class="timeline-node-col" aria-hidden="true">
+              <span class="timeline-node timeline-node-sm"></span>
+            </div>
+
+            <article class="timeline-card timeline-card-mini timeline-col-right">
+              <p class="timeline-mini-kicker">Academics · <span>Specialized in Data Science &amp; Artificial
+                  Intelligence</span></p>
+              <p class="timeline-mini-desc">Pursuing a B.Tech CSE specialization focused on intelligent systems,
+                data-driven problem solving, and hands-on AI &amp; full-stack web builds.</p>
+            </article>
+          </div>
+
+          <!-- Bottom Foundation Pill: SRM University (from Photo 1) -->
+          <div class="timeline-foundation">
+            <div class="timeline-foundation-pill">
+              <svg class="timeline-cap-icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M22 10L12 5 2 10l10 5 10-5z" />
+                <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" />
+              </svg>
+              <span><strong class="timeline-uni-accent">SRM University</strong> — B.Tech Computer Science and
+                Engineering, started 2026</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 · Craft & Technical Focus (2-Part: Working On + Tech Stack & Tools I Know) -->
+      <section class="chapter reveal-block" id="skills" aria-labelledby="skillsHeading">
+        <div class="chapter-rail">
+          <span class="chapter-num">02</span>
+          <h2 id="skillsHeading">&gt; CURL -XFULLSTACK_</h2>
+        </div>
+
+        <div class="chapter-body skills-two-part">
+          <!-- Tech Stack & Tools I Know (Bento Categories) -->
+          <div class="skills-part reveal-item">
+            <div class="skills-part-head">
+              <span class="skills-part-kicker">INSTALLED_SKILLS.EXE</span>
+              <p class="skills-part-sub">Languages, frameworks, databases, and developer tooling in my toolkit.</p>
+            </div>
+
+            <div class="stack-bento">
+              <!-- Languages -->
+              <div class="stack-box stack-box-sm">
+                <h3 class="stack-box-title">languages</h3>
+                <div class="stack-pills">
+                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="" width="18" height="18" loading="lazy">TypeScript</span>
+                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="" width="18" height="18" loading="lazy">JavaScript</span>
+                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" width="18" height="18" loading="lazy">Python</span>
+                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="" width="18" height="18" loading="lazy">Java</span>
+                </div>
+              </div>
+
+              <!-- Frontend -->
+              <div class="stack-box stack-box-wide">
+                <h3 class="stack-box-title">frontend</h3>
+                <div class="stack-pills">
+                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" width="18" height="18" loading="lazy">React</span>
+                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" alt="" width="18" height="18" loading="lazy">Next.js</span>
+                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="" width="18" height="18" loading="lazy">HTML5</span>
+                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="" width="18" height="18" loading="lazy">CSS3</span>
+                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" alt="" width="18" height="18" loading="lazy">Tailwind CSS</span>
+                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.simpleicons.org/greensock/88CE02" alt="" width="18" height="18" loading="lazy">GSAP</span>
+                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg" alt="" width="18" height="18" loading="lazy">Vite</span>
+                </div>
+              </div>
+
+              <!-- Backend & APIs -->
+              <div class="stack-box stack-box-wide">
+                <h3 class="stack-box-title">backend &amp; apis</h3>
+                <div class="stack-pills">
+                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="" width="18" height="18" loading="lazy">Node.js</span>
+                  <span class="stack-pill"><img class="stack-icon-img stack-icon-invert" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg" alt="" width="18" height="18" loading="lazy">Express</span>
+                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg" alt="" width="18" height="18" loading="lazy">FastAPI</span>
+                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.simpleicons.org/openapiinitiative/6BA539" alt="" width="18" height="18" loading="lazy">REST APIs</span>
+                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.simpleicons.org/jsonwebtokens/d63aff" alt="" width="18" height="18" loading="lazy">JWT / Auth</span>
+                </div>
+              </div>
+
+              <!-- AI & Data -->
+              <div class="stack-box stack-box-md">
+                <h3 class="stack-box-title">ai &amp; data science</h3>
+                <div class="stack-pills">
+                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytorch/pytorch-original.svg" alt="" width="18" height="18" loading="lazy">PyTorch</span>
+                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tensorflow/tensorflow-original.svg" alt="" width="18" height="18" loading="lazy">TensorFlow</span>
+                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pandas/pandas-original.svg" alt="" width="18" height="18" loading="lazy">Pandas</span>
+                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/scikitlearn/scikitlearn-original.svg" alt="" width="18" height="18" loading="lazy">Scikit-learn</span>
+                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jupyter/jupyter-original.svg" alt="" width="18" height="18" loading="lazy">Jupyter</span>
+                </div>
+              </div>
+
+              <!-- Database & DevOps -->
+              <div class="stack-box stack-box-md">
+                <h3 class="stack-box-title">database &amp; tools</h3>
+                <div class="stack-pills">
+                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="" width="18" height="18" loading="lazy">PostgreSQL</span>
+                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg" alt="" width="18" height="18" loading="lazy">MongoDB</span>
+                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="" width="18" height="18" loading="lazy">Docker</span>
+                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="" width="18" height="18" loading="lazy">Git</span>
+                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" alt="" width="18" height="18" loading="lazy">Figma</span>
+                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" alt="" width="18" height="18" loading="lazy">Linux</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 · Beyond the Code (Piano & Synthesizer) -->
+      <section class="chapter reveal-block" id="music" aria-labelledby="musicHeading">
+        <div class="chapter-rail">
+          <span class="chapter-num">03</span>
+          <h2 id="musicHeading">Beyond the code</h2>
+        </div>
+
+        <div class="chapter-body">
+          <div class="music-grid reveal-item">
+            <div class="story-block">
+              <p class="editorial-statement-sm">
+                Six years of formal study in piano and synthesizer.
+              </p>
+              <p class="story-p">
+                Music is a core part of my creative background. Training on piano and synthesizer taught me phrasing,
+                rhythm, and deliberate restraint—qualities that directly shape how I time interface transitions and
+                compose visual hierarchy.
+              </p>
+              <div class="keycap-hint">
+                <span>White</span>
+                <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd><kbd>G</kbd><kbd>H</kbd><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd><kbd>;</kbd><kbd>'</kbd>
+                <span>· Black</span>
+                <kbd>W</kbd><kbd>E</kbd><kbd>T</kbd><kbd>Y</kbd><kbd>U</kbd><kbd>O</kbd><kbd>P</kbd>
+              </div>
+            </div>
+
+            <div class="synth-unit" aria-label="Interactive acoustic piano">
+              <div class="synth-topbar">
+                <div class="synth-readout">
+                  <span class="mono-meta">Acoustic piano</span>
+                  <span class="mono-num synth-note-display" id="synthDisplay">Ready · C4–F5</span>
+                </div>
+                <div class="synth-topbar-right">
+                  <button type="button" class="synth-theme-btn" id="pianoThemeBtn" aria-pressed="false">▶ Listen
+                    Track</button>
+                  <span class="mono-meta">Grand piano · 18 keys</span>
+                </div>
+                <audio id="pianoThemeAudio" src="./assets/piano-theme.mp3" preload="auto" autoplay loop></audio>
+              </div>
+
+              <div class="synth-keyboard" id="synthKeyboard">
+                <button type="button" class="synth-key key-white" data-note="C4" data-freq="261.63"
+                  data-kbd="A"><span>C4</span><kbd>A</kbd></button>
+                <button type="button" class="synth-key key-black pos-cs" data-note="C#4" data-freq="277.18" data-kbd="W"
+                  aria-label="C sharp 4"><kbd>W</kbd></button>
+                <button type="button" class="synth-key key-white" data-note="D4" data-freq="293.66"
+                  data-kbd="S"><span>D4</span><kbd>S</kbd></button>
+                <button type="button" class="synth-key key-black pos-ds" data-note="D#4" data-freq="311.13" data-kbd="E"
+                  aria-label="D sharp 4"><kbd>E</kbd></button>
+                <button type="button" class="synth-key key-white" data-note="E4" data-freq="329.63"
+                  data-kbd="D"><span>E4</span><kbd>D</kbd></button>
+                <button type="button" class="synth-key key-white" data-note="F4" data-freq="349.23"
+                  data-kbd="F"><span>F4</span><kbd>F</kbd></button>
+                <button type="button" class="synth-key key-black pos-fs" data-note="F#4" data-freq="369.99" data-kbd="T"
+                  aria-label="F sharp 4"><kbd>T</kbd></button>
+                <button type="button" class="synth-key key-white" data-note="G4" data-freq="392.00"
+                  data-kbd="G"><span>G4</span><kbd>G</kbd></button>
+                <button type="button" class="synth-key key-black pos-gs" data-note="G#4" data-freq="415.30" data-kbd="Y"
+                  aria-label="G sharp 4"><kbd>Y</kbd></button>
+                <button type="button" class="synth-key key-white" data-note="A4" data-freq="440.00"
+                  data-kbd="H"><span>A4</span><kbd>H</kbd></button>
+                <button type="button" class="synth-key key-black pos-as" data-note="A#4" data-freq="466.16" data-kbd="U"
+                  aria-label="A sharp 4"><kbd>U</kbd></button>
+                <button type="button" class="synth-key key-white" data-note="B4" data-freq="493.88"
+                  data-kbd="J"><span>B4</span><kbd>J</kbd></button>
+                <button type="button" class="synth-key key-white" data-note="C5" data-freq="523.25"
+                  data-kbd="K"><span>C5</span><kbd>K</kbd></button>
+                <button type="button" class="synth-key key-black pos-cs5" data-note="C#5" data-freq="554.37"
+                  data-kbd="O" aria-label="C sharp 5"><kbd>O</kbd></button>
+                <button type="button" class="synth-key key-white" data-note="D5" data-freq="587.33"
+                  data-kbd="L"><span>D5</span><kbd>L</kbd></button>
+                <button type="button" class="synth-key key-black pos-ds5" data-note="D#5" data-freq="622.25"
+                  data-kbd="P" aria-label="D sharp 5"><kbd>P</kbd></button>
+                <button type="button" class="synth-key key-white" data-note="E5" data-freq="659.25"
+                  data-kbd=";"><span>E5</span><kbd>;</kbd></button>
+                <button type="button" class="synth-key key-white" data-note="F5" data-freq="698.46"
+                  data-kbd="'"><span>F5</span><kbd>'</kbd></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 · Connect & Sign-off -->
+      <section class="connect-minimal reveal-block" id="connect" aria-labelledby="connectHeading">
+        <div class="connect-inner reveal-item">
+          <h2 class="connect-heading" id="connectHeading">Let's Build Something Great.</h2>
+          <p class="connect-lead">
+            Interested in software internships, full-stack collaboration, or building thoughtful digital products? Reach
+            out anytime.
+          </p>
+
+          <div class="connect-pills">
+            <a href="mailto:ayushkaneria2458@gmail.com" class="connect-pill pill-gmail" id="connectEmailBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <span>Email</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/ayush-kaneria-02a4403a2/" target="_blank" rel="noopener noreferrer"
+              class="connect-pill pill-linkedin">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+              <span>LinkedIn</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 3h6v6" />
+                <path d="M10 14 21 3" />
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              </svg>
+            </a>
+
+            <a href="https://github.com/ayushkaneria2458-hub" target="_blank" rel="noopener noreferrer"
+              class="connect-pill pill-github">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+              <span>GitHub</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 3h6v6" />
+                <path d="M10 14 21 3" />
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <span class="mono-meta">Ayush Kaneria · SRM University Sonepat · B.Tech CSE (AI &amp; DS)</span>
+      </footer>
+    </div>
+  </main>
+
+  <!-- In-Portfolio Projects Window (Opens via Dock P Icon with Genie Animation) -->
+  <div class="projects-modal-backdrop" id="projectsModalBackdrop" aria-hidden="true">
+    <section class="projects-window" id="projectsWindow" role="dialog" aria-modal="true"
+      aria-labelledby="projectsWindowTitle">
+      <header class="pw-titlebar">
+        <div class="pw-header-copy">
+          <span class="pw-kicker mono-meta">Selected work</span>
+          <h2 class="pw-heading" id="projectsWindowTitle">Built From <span class="pw-heading-green">Scratch.</span></h2>
+        </div>
+        <button type="button" class="pw-close-btn" id="projectsCloseBtn" aria-label="Close projects window">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </header>
+
+      <div class="pw-body">
+        <div class="pw-gallery">
+          <!-- Card 1: Skylane -->
+          <article class="pw-card">
+            <div class="pw-thumb">
+              <img src="./assets/project-skylane.jpg" alt="Skylane flight booking web app preview" class="pw-thumb-img">
+            </div>
+
+            <div class="pw-card-body">
+              <div class="pw-card-head">
+                <h3>Skylane</h3>
+                <span class="work-badge badge-live">Published</span>
+              </div>
+              <p class="pw-role"><strong>Focus:</strong> Frontend Architecture &amp; Booking Flow</p>
+              <p class="pw-desc">
+                Flight reservation web experience built around clear origin-to-destination search, fare selection, and
+                direct itinerary flow.
+              </p>
+              <div class="pw-tags">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>JavaScript</span>
+                <span>Responsive UI</span>
+              </div>
+              <div class="pw-actions">
+                <a href="https://ayushkaneria2458-hub.github.io/Skylane/" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-secondary btn-sm">
+                  <span>Website</span>
+                </a>
+                <a href="https://github.com/ayushkaneria2458-hub/Skylane" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-secondary btn-sm">
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Paris Voyage -->
+          <article class="pw-card">
+            <div class="pw-thumb">
+              <img src="./assets/project-paris.jpg" alt="Paris Voyage travel website preview" class="pw-thumb-img">
+            </div>
+
+            <div class="pw-card-body">
+              <div class="pw-card-head">
+                <h3>Paris Voyage</h3>
+                <span class="work-badge badge-live">Published</span>
+              </div>
+              <p class="pw-role"><strong>Focus:</strong> Visual Pacing &amp; Typography</p>
+              <p class="pw-desc">
+                Single-page scrolling travel website exploring editorial storytelling, expressive typography, and smooth
+                responsive pacing.
+              </p>
+              <div class="pw-tags">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>Scroll UI</span>
+                <span>Vercel</span>
+              </div>
+              <div class="pw-actions">
+                <a href="https://paris-voyage.vercel.app/" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-secondary btn-sm">
+                  <span>Website</span>
+                </a>
+                <a href="https://github.com/ayushkaneria2458-hub/PARIS-VOYAGE-WEBSITE" target="_blank"
+                  rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: SRM GO -->
+          <article class="pw-card">
+            <div class="pw-thumb pw-thumb-srmgo" aria-hidden="true">
+              <div class="pw-mini-bar">
+                <span>srm-go</span>
+                <span>Concept</span>
+              </div>
+              <div class="pw-mini-hero">
+                <strong>Campus bus &amp; transit map</strong>
+                <span>Stop board · Seating · Helpline</span>
+              </div>
+            </div>
+
+            <div class="pw-card-body">
+              <div class="pw-card-head">
+                <h3>SRM GO</h3>
+                <span class="work-badge badge-vision">Planned vision</span>
+              </div>
+              <p class="pw-role"><strong>Focus:</strong> Product Concept &amp; UI Systems</p>
+              <p class="pw-desc">
+                Campus transportation concept designed to solve crowded bus-stop confusion with live tracking, stop
+                info, and helpline access.
+              </p>
+              <div class="pw-tags">
+                <span>Product Design</span>
+                <span>Transit UI</span>
+                <span>GitHub</span>
+              </div>
+              <div class="pw-actions">
+                <a href="https://github.com/ayushkaneria2458-hub/SRM-GO" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-secondary btn-sm">
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- In-Portfolio Games Arcade Window (Opens via Dock VI Icon) -->
+  <div class="projects-modal-backdrop" id="gamesModalBackdrop" aria-hidden="true">
+    <section class="projects-window" id="gamesWindow" role="dialog" aria-modal="true"
+      aria-labelledby="gamesWindowTitle">
+      <header class="pw-titlebar">
+        <div class="pw-header-copy">
+          <span class="pw-kicker mono-meta">60+ FPS Arcade</span>
+          <h2 class="pw-heading" id="gamesWindowTitle">Play &amp; <span class="pw-heading-green">Explore.</span></h2>
+        </div>
+        <button type="button" class="pw-close-btn" id="gamesCloseBtn" aria-label="Close games window">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </header>
+
+      <div class="pw-body">
+        <!-- 6-Game CrazyGames-Inspired Lobby -->
+        <div class="arcade-lobby" id="arcadeLobby">
+          <div class="arcade-grid">
+            <!-- 1. Orbit Dodge -->
+            <article class="arcade-card ac-gold" data-launch-game="orbit" role="button" tabindex="0">
+              <div class="ac-art ac-art-orbit">
+                <span class="ac-badge">★ Featured</span>
+                <svg viewBox="0 0 280 140" preserveAspectRatio="xMidYMid slice" class="ac-scene" aria-hidden="true">
+                  <circle cx="140" cy="70" r="46" fill="none" stroke="rgba(250,204,21,0.25)" stroke-width="1.5"
+                    stroke-dasharray="5 5" />
+                  <image href="./assets/orbit-knife.png" x="116" y="46" width="48" height="48" />
+                  <image href="./assets/orbit-bomb.png" x="56" y="28" width="32" height="32" />
+                  <image href="./assets/orbit-bomb.png" x="194" y="78" width="36" height="36" />
+                  <image href="./assets/orbit-mango.png" x="188" y="24" width="34" height="34" />
+                </svg>
+              </div>
+              <div class="ac-foot">
+                <div class="ac-meta">
+                  <span class="ac-icon"><img src="./assets/orbit-icon.png" alt="Orbit Dodge icon"></span>
+                  <h3 class="ac-title">Orbit Dodge</h3>
+                </div>
+              </div>
+            </article>
+
+            <!-- 2. Apple and Snake -->
+            <article class="arcade-card ac-emerald" data-launch-game="snake" role="button" tabindex="0">
+              <div class="ac-art ac-art-snake">
+                <span class="ac-badge">Classic</span>
+                <svg viewBox="0 0 280 140" preserveAspectRatio="xMidYMid slice" class="ac-scene" aria-hidden="true">
+                  <rect x="64" y="68" width="96" height="16" rx="8" fill="#00e5ff" />
+                  <circle cx="152" cy="72" r="2.6" fill="#ffffff" />
+                  <circle cx="152" cy="80" r="2.6" fill="#ffffff" />
+                  <circle cx="153" cy="72" r="1.2" fill="#090a0f" />
+                  <circle cx="153" cy="80" r="1.2" fill="#090a0f" />
+                  <circle cx="206" cy="76" r="8" fill="#ff1744" />
+                  <ellipse cx="208" cy="67" rx="4" ry="2" transform="rotate(-30 208 67)" fill="#22c55e" />
+                </svg>
+              </div>
+              <div class="ac-foot">
+                <div class="ac-meta">
+                  <span class="ac-icon"><img src="./assets/snake-icon.png" alt="Apple and Snake icon"></span>
+                  <h3 class="ac-title">Apple and Snake</h3>
+                </div>
+              </div>
+            </article>
+
+            <!-- 4. Flappy Bird -->
+            <article class="arcade-card ac-cyan" data-launch-game="flappy" role="button" tabindex="0">
+              <div class="ac-art ac-art-skyhop">
+                <span class="ac-badge">Classic</span>
+                <svg viewBox="0 0 280 140" preserveAspectRatio="xMidYMid slice" class="ac-scene" aria-hidden="true">
+                  <!-- Clouds & Bushes -->
+                  <path d="M0 116 Q25 98 50 112 Q80 94 115 110 Q150 96 185 112 Q225 95 280 110 L280 126 L0 126 Z"
+                    fill="#73bf2e" opacity="0.45" />
+                  <rect x="0" y="124" width="280" height="16" fill="#ded895" />
+                  <rect x="0" y="124" width="280" height="4" fill="#73bf2e" />
+                  <!-- Green Pipes -->
+                  <rect x="172" y="0" width="32" height="40" fill="#73bf2e" stroke="#2d2d2d" stroke-width="2" />
+                  <rect x="169" y="34" width="38" height="10" fill="#73bf2e" stroke="#2d2d2d" stroke-width="2" />
+                  <rect x="172" y="92" width="32" height="32" fill="#73bf2e" stroke="#2d2d2d" stroke-width="2" />
+                  <rect x="169" y="88" width="38" height="10" fill="#73bf2e" stroke="#2d2d2d" stroke-width="2" />
+                  <!-- Flappy Bird -->
+                  <g transform="translate(96, 66)">
+                    <ellipse cx="0" cy="0" rx="13" ry="10" fill="#f7d02c" stroke="#2d2d2d" stroke-width="2" />
+                    <ellipse cx="-3" cy="2" rx="6" ry="4" fill="#fff8dc" stroke="#2d2d2d" stroke-width="1.5" />
+                    <circle cx="5" cy="-3" r="4" fill="#ffffff" stroke="#2d2d2d" stroke-width="1.5" />
+                    <circle cx="6.5" cy="-3" r="1.5" fill="#18181b" />
+                    <path d="M9 1 L17 2 L9 5 Z" fill="#f4511e" stroke="#2d2d2d" stroke-width="1.5" />
+                  </g>
+                </svg>
+              </div>
+              <div class="ac-foot">
+                <div class="ac-meta">
+                  <span class="ac-icon">
+                    <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true">
+                      <ellipse cx="15" cy="16" rx="10" ry="8" fill="#f7d02c" stroke="#2d2d2d" stroke-width="2" />
+                      <ellipse cx="12" cy="17" rx="4.5" ry="3" fill="#fff8dc" stroke="#2d2d2d" stroke-width="1.3" />
+                      <circle cx="19" cy="13.5" r="3" fill="#ffffff" stroke="#2d2d2d" stroke-width="1.3" />
+                      <circle cx="20" cy="13.5" r="1.2" fill="#18181b" />
+                      <path d="M22 16 L28 17 L22 19.5 Z" fill="#f4511e" stroke="#2d2d2d" stroke-width="1.3" />
+                    </svg>
+                  </span>
+                  <h3 class="ac-title">Flappy Bird</h3>
+                </div>
+              </div>
+            </article>
+
+            <!-- 5. Target Blitz -->
+            <article class="arcade-card ac-violet" data-launch-game="blitz" role="button" tabindex="0">
+              <div class="ac-art ac-art-blitz">
+                <span class="ac-badge">Aim · 30s</span>
+                <svg viewBox="0 0 280 140" preserveAspectRatio="xMidYMid slice" class="ac-scene" aria-hidden="true">
+                  <image href="./assets/target-shield.png" x="106" y="36" width="68" height="68" />
+                  <line x1="90" y1="70" x2="190" y2="70" stroke="rgba(255,255,255,0.28)" stroke-width="1" />
+                  <line x1="140" y1="20" x2="140" y2="120" stroke="rgba(255,255,255,0.28)" stroke-width="1" />
+                </svg>
+              </div>
+              <div class="ac-foot">
+                <div class="ac-meta">
+                  <span class="ac-icon"><img src="./assets/target-shield.png" alt="Target Blitz icon"></span>
+                  <h3 class="ac-title">Target Blitz</h3>
+                </div>
+              </div>
+            </article>
+
+            <!-- 6. Echo Sequence -->
+            <article class="arcade-card ac-slate" data-launch-game="echo" role="button" tabindex="0">
+              <div class="ac-art ac-art-echo">
+                <span class="ac-badge">Piano Memory</span>
+                <svg viewBox="0 0 280 140" preserveAspectRatio="xMidYMid slice" class="ac-scene" aria-hidden="true">
+                  <rect x="84" y="34" width="52" height="32" rx="4" fill="#18181b" stroke="#3f3f46" />
+                  <rect x="144" y="34" width="52" height="32" rx="4" fill="#1e3a8a" stroke="#3b82f6" />
+                  <rect x="84" y="74" width="52" height="32" rx="4" fill="#18181b" stroke="#3f3f46" />
+                  <rect x="144" y="74" width="52" height="32" rx="4" fill="#18181b" stroke="#3f3f46" />
+                </svg>
+              </div>
+              <div class="ac-foot">
+                <div class="ac-meta">
+                  <span class="ac-icon">♫</span>
+                  <h3 class="ac-title">Echo Sequence</h3>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Active Game Stage (60+ FPS Canvas OR Echo Sequence) -->
+        <div class="arcade-stage" id="arcadeStage" hidden>
+          <div class="arcade-hud">
+            <button type="button" class="btn btn-secondary btn-sm" id="arcadeBackBtn">← All games</button>
+            <strong class="arcade-active-title" id="arcadeActiveTitle">Orbit Dodge</strong>
+            <div class="arcade-stats">
+              <span class="mono-meta">Score <strong class="mono-num" id="arcadeScore">0</strong></span>
+              <span class="mono-meta">Best <strong class="mono-num" id="arcadeBest">0</strong></span>
+              <span class="mono-meta arcade-fps" id="arcadeFps">60 FPS</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="arcadeRestartBtn">Restart</button>
+            </div>
+          </div>
+
+          <div class="arcade-canvas-wrap" id="arcadeCanvasWrap">
+            <canvas id="arcadeCanvas" class="arcade-canvas"></canvas>
+          </div>
+
+          <div class="surface-card game-card" id="echoGamePanel" hidden>
+            <div class="card-top">
+              <div>
+                <h3>Echo sequence</h3>
+                <p class="card-sub">Audio-visual piano memory</p>
+              </div>
+              <div class="game-scores">
+                <span class="mono-meta">Round <strong class="mono-num" id="gameRound">0</strong></span>
+                <span class="mono-meta">Best <strong class="mono-num" id="gameBest">0</strong></span>
+              </div>
+            </div>
+
+            <div class="game-pads" id="gamePads">
+              <button type="button" class="game-pad" data-pad="0" data-freq="261.63">C4</button>
+              <button type="button" class="game-pad" data-pad="1" data-freq="329.63">E4</button>
+              <button type="button" class="game-pad" data-pad="2" data-freq="392.00">G4</button>
+              <button type="button" class="game-pad" data-pad="3" data-freq="493.88">B4</button>
+            </div>
+
+            <div class="game-footer">
+              <span class="game-status" id="gameStatus">Listen and repeat the sequence</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="gameStartBtn">Start round</button>
+            </div>
+          </div>
+
+          <p class="arcade-hint mono-meta" id="arcadeHint"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Soft Luminous Blur Dissolve Layer for Theme Transitions -->
+  <div class="theme-dissolve-veil" id="themeVeil" aria-hidden="true"></div>
+
+  <!-- Spatial Opening Animation Layers (3D Portal for Projects + Dimension Split for Games) -->
+  <canvas id="spatialFxCanvas" class="spatial-fx-canvas" aria-hidden="true"></canvas>
+
+  <div class="portal-clone" id="portalClone" aria-hidden="true">
+    <div class="portal-clone-inner">
+      <div class="portal-clone-badge">SELECTED WORK</div>
+      <div class="portal-clone-title">BUILT FROM SCRATCH.</div>
+    </div>
+  </div>
+
+  <div class="dimension-stage" id="dimensionStage" aria-hidden="true">
+    <div class="dim-door dim-door-left"></div>
+    <div class="dim-door dim-door-right"></div>
+  </div>
+
+  <!-- Left-Side Floating Dock Bar -->
+  <nav class="side-dock" id="sideDock" aria-label="Primary navigation and social links">
+    <!-- 1. Home -->
+    <a href="#top" class="dock-item dock-home is-active" data-tooltip="Home" aria-label="Home">
+      <img src="./assets/home-logo.png" alt="Home" class="dock-home-img">
+    </a>
+
+    <!-- 2. Project (P Logo — Opens In-Portfolio Genie Window) -->
+    <a href="#project" class="dock-item dock-project" id="dockProjectBtn" data-tooltip="Project" aria-label="Project"
+      aria-expanded="false">
+      <img src="./assets/p-logo.png" alt="Project" class="dock-p-img">
+    </a>
+
+    <div class="dock-divider" role="separator"></div>
+
+    <!-- 3. GitHub -->
+    <a href="https://github.com/ayushkaneria2458-hub" target="_blank" rel="noopener noreferrer" class="dock-item"
+      data-tooltip="GitHub" aria-label="GitHub — Ayush Kaneria">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path
+          d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
+      </svg>
+    </a>
+
+    <!-- 4. LinkedIn -->
+    <a href="https://www.linkedin.com/in/ayush-kaneria-02a4403a2/" target="_blank" rel="noopener noreferrer"
+      class="dock-item dock-linkedin" data-tooltip="LinkedIn" aria-label="LinkedIn — Ayush Kaneria">
+      <svg class="icon-mono" width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path
+          d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+      </svg>
+      <svg class="icon-color" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="3.5" fill="#0A66C2" />
+        <circle cx="7.4" cy="7.6" r="1.45" fill="#ffffff" />
+        <rect x="6.15" y="10.2" width="2.5" height="7.8" rx="0.4" fill="#ffffff" />
+        <path
+          d="M10.8 10.2h2.4v1.1h.04c.34-.64 1.16-1.32 2.38-1.32 2.55 0 3.02 1.68 3.02 3.86V18h-2.52v-3.68c0-.88-.02-2.01-1.22-2.01-1.23 0-1.42.96-1.42 1.95V18h-2.68v-7.8z"
+          fill="#ffffff" />
+      </svg>
+    </a>
+
+    <!-- 5. Email (Google Gmail) -->
+    <a href="mailto:ayushkaneria2458@gmail.com" class="dock-item dock-gmail" id="dockEmailLink"
+      data-tooltip="ayushkaneria2458@gmail.com" aria-label="Email — ayushkaneria2458@gmail.com">
+      <svg class="icon-mono" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="4" width="20" height="16" rx="2" />
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+      </svg>
+      <svg class="icon-color" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#4285F4" d="M2 8.2V18c0 1.1.9 2 2 2h3v-8.5L2 8.2z" />
+        <path fill="#34A853" d="M17 11.5V20h3c1.1 0 2-.9 2-2V8.2l-5 3.3z" />
+        <path fill="#EA4335" d="M7 11.5V5.9L12 9.2l5-3.3v5.6l-5 3.3-5-3.3z" />
+        <path fill="#C5221F" d="M2 8.2V6.1c0-1.56 1.72-2.48 3.01-1.62L7 5.9v5.6L2 8.2z" />
+        <path fill="#FBBC04" d="M22 8.2V6.1c0-1.56-1.72-2.48-3.01-1.62L17 5.9v5.6l5-3.3z" />
+      </svg>
+    </a>
+
+    <!-- 6. Instagram -->
+    <a href="https://www.instagram.com/_ayush_kaneria/" target="_blank" rel="noopener noreferrer"
+      class="dock-item dock-instagram" data-tooltip="Instagram" aria-label="Instagram — @_ayush_kaneria">
+      <svg class="icon-mono" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+      </svg>
+      <svg class="icon-color" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+        <defs>
+          <radialGradient id="igBrandGrad" cx="30%" cy="107%" r="150%">
+            <stop offset="0%" stop-color="#fdf497" />
+            <stop offset="5%" stop-color="#fdf497" />
+            <stop offset="45%" stop-color="#fd5949" />
+            <stop offset="60%" stop-color="#d6249f" />
+            <stop offset="90%" stop-color="#285aeb" />
+          </radialGradient>
+        </defs>
+        <rect x="2" y="2" width="20" height="20" rx="5.5" fill="url(#igBrandGrad)" />
+        <rect x="5.4" y="5.4" width="13.2" height="13.2" rx="3.8" fill="none" stroke="#ffffff" stroke-width="1.75" />
+        <circle cx="12" cy="12" r="3.2" fill="none" stroke="#ffffff" stroke-width="1.75" />
+        <circle cx="15.8" cy="8.2" r="0.95" fill="#ffffff" />
+      </svg>
+    </a>
+
+    <!-- 7. X (Twitter) -->
+    <a href="https://x.com/AyushKaneria22" target="_blank" rel="noopener noreferrer" class="dock-item dock-x"
+      data-tooltip="X" aria-label="X — @AyushKaneria22">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path
+          d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+      </svg>
+    </a>
+
+    <!-- 8. Theme Toggle -->
+    <button type="button" class="dock-item theme-toggle-btn" id="themeToggleBtn" data-tooltip="Light mode"
+      aria-label="Switch to light mode" aria-pressed="false">
+      <svg class="theme-icon theme-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2" />
+        <path d="M12 20v2" />
+        <path d="m4.93 4.93 1.41 1.41" />
+        <path d="m17.66 17.66 1.41 1.41" />
+        <path d="M2 12h2" />
+        <path d="M20 12h2" />
+        <path d="m6.34 17.66-1.41 1.41" />
+        <path d="m19.07 4.93-1.41 1.41" />
+      </svg>
+      <svg class="theme-icon theme-icon-moon" width="19" height="19" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+      </svg>
+    </button>
+
+    <!-- 9. Games (VI Logo — Opens In-Portfolio Games Window) -->
+    <a href="#games" class="dock-item dock-games" id="dockGamesBtn" data-tooltip="Games" aria-label="Games"
+      aria-expanded="false">
+      <img src="./assets/vi-logo.png" alt="Games" class="dock-vi-img">
+    </a>
+  </nav>
+
+  <div class="dock-toast" id="dockToast" role="status" aria-live="polite"></div>
+
+  <!-- Portfolio Assistant Chatbot (Proactive Popup + Floating Launcher + Interactive Dialog) -->
+  <div class="ak-chat-popup" id="akChatPopup" role="status" aria-live="polite" aria-hidden="true">
+    <button type="button" class="ak-chat-popup-body" id="akChatPopupBtn">
+      <span class="ak-chat-popup-text" id="akChatPopupText">Hi! 👋</span>
+    </button>
+    <button type="button" class="ak-chat-popup-close" id="akChatPopupClose" aria-label="Dismiss greeting">×</button>
+  </div>
+
+  <button type="button" class="ak-chat-launcher" id="akChatLauncher" aria-label="Open Ayush Kaneria Portfolio Assistant" aria-expanded="false" aria-controls="akChatWidget">
+    <img src="./assets/chatbot-avatar.png" alt="AK Assistant" class="ak-chat-launcher-img">
+    <span class="ak-chat-unread" id="akChatUnread" aria-hidden="true"></span>
+  </button>
+
+  <aside class="ak-chat-widget" id="akChatWidget" role="dialog" aria-label="Ayush Kaneria Portfolio Assistant" aria-hidden="true">
+    <header class="ak-chat-head">
+      <div class="ak-chat-head-left">
+        <div class="ak-chat-avatar" aria-hidden="true">
+          <img src="./assets/chatbot-avatar.png" alt="" class="ak-chat-avatar-img">
+        </div>
+        <div class="ak-chat-head-meta">
+          <strong class="ak-chat-title">Jarvis</strong>
+          <span class="ak-chat-sub"><span class="ak-status-dot" aria-hidden="true"></span> Online</span>
+        </div>
+      </div>
+      <div class="ak-chat-head-actions">
+        <button type="button" class="ak-chat-head-btn" id="akChatResetBtn" title="Show main menu" aria-label="Show main menu">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+        </button>
+        <button type="button" class="ak-chat-head-btn ak-chat-close-btn" id="akChatCloseBtn" title="Close assistant" aria-label="Close assistant">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/>
+            <path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="ak-chat-messages" id="akChatMessages" role="log" aria-live="polite"></div>
+
+    <form class="ak-chat-composer" id="akChatForm">
+      <input type="text" id="akChatInput" class="ak-chat-input" placeholder="Ask anything about Ayush..." autocomplete="off" aria-label="Type your question">
+      <button type="submit" class="ak-chat-send" id="akChatSendBtn" aria-label="Send message">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m22 2-7 20-4-9-9-4Z"/>
+          <path d="M22 2 11 13"/>
+        </svg>
+      </button>
+    </form>
+
+    <footer class="ak-chat-footer">
+      <span>Portfolio Guide · Ayush Kaneria</span>
+    </footer>
+  </aside>
+
+  <script src="./js/arcade.js"></script>
+  <script src="./js/main.js"></script>
+  <script src="./js/chatbot.js"></script>
+</body>
+
+</html>

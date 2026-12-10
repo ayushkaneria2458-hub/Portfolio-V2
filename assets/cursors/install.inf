@@ -1,0 +1,56 @@
+[Version]
+signature="$CHICAGO$"
+
+[DefaultInstall]
+CopyFiles = Scheme.Cur
+AddReg = Scheme.Reg
+
+[DestinationDirs]
+Scheme.Cur = 10,"Cursors\246326"
+
+[Scheme.Cur]
+EWResize.cur
+Alternate.cur
+EWResize.cur
+Link.cur
+Move.cur
+Help.cur
+Move.cur
+NEResize.cur
+NEResize.cur
+Normal.cur
+NSResize.cur
+NSResize.cur
+NotAllowed.cur
+NotAllowed.cur
+NWResize.cur
+NWResize.cur
+Text.cur
+Precision.cur
+Wait_32-48-64.ani
+AppStarting_32-48-64.ani
+
+[Scheme.Reg]
+HKCU,"Control Panel\Cursors","SizeWE",,"%10%\Cursors\246326\EWResize.cur"
+HKCU,"Control Panel\Cursors","UpArrow",,"%10%\Cursors\246326\Alternate.cur"
+HKCU,"Control Panel\Cursors","SizeWE",,"%10%\Cursors\246326\EWResize.cur"
+HKCU,"Control Panel\Cursors","Hand",,"%10%\Cursors\246326\Link.cur"
+HKCU,"Control Panel\Cursors","SizeAll",,"%10%\Cursors\246326\Move.cur"
+HKCU,"Control Panel\Cursors","Help",,"%10%\Cursors\246326\Help.cur"
+HKCU,"Control Panel\Cursors","SizeAll",,"%10%\Cursors\246326\Move.cur"
+HKCU,"Control Panel\Cursors","SizeNESW",,"%10%\Cursors\246326\NEResize.cur"
+HKCU,"Control Panel\Cursors","SizeNESW",,"%10%\Cursors\246326\NEResize.cur"
+HKCU,"Control Panel\Cursors","Arrow",,"%10%\Cursors\246326\Normal.cur"
+HKCU,"Control Panel\Cursors","SizeNS",,"%10%\Cursors\246326\NSResize.cur"
+HKCU,"Control Panel\Cursors","SizeNS",,"%10%\Cursors\246326\NSResize.cur"
+HKCU,"Control Panel\Cursors","No",,"%10%\Cursors\246326\NotAllowed.cur"
+HKCU,"Control Panel\Cursors","No",,"%10%\Cursors\246326\NotAllowed.cur"
+HKCU,"Control Panel\Cursors","SizeNWSE",,"%10%\Cursors\246326\NWResize.cur"
+HKCU,"Control Panel\Cursors","SizeNWSE",,"%10%\Cursors\246326\NWResize.cur"
+HKCU,"Control Panel\Cursors","IBeam",,"%10%\Cursors\246326\Text.cur"
+HKCU,"Control Panel\Cursors","Crosshair",,"%10%\Cursors\246326\Precision.cur"
+HKCU,"Control Panel\Cursors","Wait",,"%10%\Cursors\246326\Wait_32-48-64.ani"
+HKCU,"Control Panel\Cursors","AppStarting",,"%10%\Cursors\246326\AppStarting_32-48-64.ani"
+; Set scheme name
+HKCU,"Control Panel\Cursors",,,"Future Cursor 246326"
+HKCU,"Control Panel\Cursors\Schemes","Future Cursor 246326",,"%10%\Cursors\246326\Normal.cur,%10%\Cursors\246326\Help.cur,%10%\Cursors\246326\AppStarting_32-48-64.ani,%10%\Cursors\246326\Wait_32-48-64.ani,%10%\Cursors\246326\Precision.cur,%10%\Cursors\246326\Text.cur,,%10%\Cursors\246326\NotAllowed.cur,%10%\Cursors\246326\NSResize.cur,%10%\Cursors\246326\EWResize.cur,%10%\Cursors\246326\NWResize.cur,%10%\Cursors\246326\NEResize.cur,%10%\Cursors\246326\Move.cur,%10%\Cursors\246326\Alternate.cur,%10%\Cursors\246326\Link.cur,,"
