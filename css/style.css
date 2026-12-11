@@ -2096,12 +2096,13 @@ body.theme-light .working-badge {
   font-size: 13px;
   font-weight: 500;
   color: var(--text-primary);
-  transition: border-color 0.16s ease, transform 0.16s ease, background-color 0.16s ease;
+  transition: border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), background-color 0.2s ease;
 }
 
 .stack-pill:hover {
   border-color: var(--border-hover);
-  transform: translateY(-1px);
+  transform: translateY(-4px) scale(1.06);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
 }
 
 .stack-icon-img {
@@ -2110,10 +2111,20 @@ body.theme-light .working-badge {
   display: block;
   object-fit: contain;
   flex-shrink: 0;
+  transition: transform 0.2s var(--ease-out), filter 0.2s ease;
+}
+
+.stack-pill:hover .stack-icon-img {
+  transform: scale(1.18);
+  filter: drop-shadow(0 0 8px rgba(200, 240, 77, 0.75));
 }
 
 .stack-icon-invert {
   filter: invert(1);
+}
+
+.stack-pill:hover .stack-icon-invert {
+  filter: invert(1) drop-shadow(0 0 8px rgba(200, 240, 77, 0.75));
 }
 
 body.theme-light .stack-icon-invert {
