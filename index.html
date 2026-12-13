@@ -66,7 +66,7 @@
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <!-- Floating Architectural Top Pill Bar (Viewport Fixed · Reveals on Scroll Up) -->
-  <header class="hero-pill-nav" id="heroPillNav">
+  <header class="hero-pill-nav is-hidden" id="heroPillNav">
     <a href="#top" class="pill-brand">Ayush Kaneria</a>
     <nav class="pill-links" aria-label="Quick sections">
       <a href="#project">Work</a>
@@ -78,8 +78,8 @@
       <span>Let's talk</span>
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M7 17 17 7" />
-        <path d="M7 7h10v10" />
+        <path d="M7 17 17 7"></path>
+        <path d="M7 7h10v10"></path>
       </svg>
     </a>
   </header>
@@ -102,8 +102,7 @@
 
       <!-- Right-Side Dotted Portrait Bleeding Into Dark Canvas -->
       <div class="lp-portrait-stage hero-portrait-wrap" id="heroPortrait">
-        <img src="./assets/ayush-portrait.png" alt="Ayush Kaneria dotted halftone studio portrait"
-          class="hero-portrait-img">
+        <img src="./assets/ayush-portrait.png?v=14" alt="Ayush Kaneria studio portrait" class="hero-portrait-img">
       </div>
 
       <!-- Left-Aligned Monumental Interactive Dot-Matrix Wordmark -->
@@ -215,10 +214,18 @@
               <div class="stack-box stack-box-sm">
                 <h3 class="stack-box-title">languages</h3>
                 <div class="stack-pills">
-                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="" width="18" height="18" loading="lazy">TypeScript</span>
-                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="" width="18" height="18" loading="lazy">JavaScript</span>
-                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" width="18" height="18" loading="lazy">Python</span>
-                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="" width="18" height="18" loading="lazy">Java</span>
+                  <span class="stack-pill"><img class="stack-icon-img"
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg"
+                      alt="" width="18" height="18" loading="lazy">TypeScript</span>
+                  <span class="stack-pill"><img class="stack-icon-img"
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
+                      alt="" width="18" height="18" loading="lazy">JavaScript</span>
+                  <span class="stack-pill"><img class="stack-icon-img"
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt=""
+                      width="18" height="18" loading="lazy">Python</span>
+                  <span class="stack-pill"><img class="stack-icon-img"
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt=""
+                      width="18" height="18" loading="lazy">Java</span>
                 </div>
               </div>
 
@@ -226,13 +233,27 @@
               <div class="stack-box stack-box-wide">
                 <h3 class="stack-box-title">frontend</h3>
                 <div class="stack-pills">
-                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" width="18" height="18" loading="lazy">React</span>
-                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" alt="" width="18" height="18" loading="lazy">Next.js</span>
-                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="" width="18" height="18" loading="lazy">HTML5</span>
-                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="" width="18" height="18" loading="lazy">CSS3</span>
-                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" alt="" width="18" height="18" loading="lazy">Tailwind CSS</span>
-                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.simpleicons.org/greensock/88CE02" alt="" width="18" height="18" loading="lazy">GSAP</span>
-                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg" alt="" width="18" height="18" loading="lazy">Vite</span>
+                  <span class="stack-pill"><img class="stack-icon-img"
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt=""
+                      width="18" height="18" loading="lazy">React</span>
+                  <span class="stack-pill"><img class="stack-icon-img"
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" alt=""
+                      width="18" height="18" loading="lazy">Next.js</span>
+                  <span class="stack-pill"><img class="stack-icon-img"
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt=""
+                      width="18" height="18" loading="lazy">HTML5</span>
+                  <span class="stack-pill"><img class="stack-icon-img"
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt=""
+                      width="18" height="18" loading="lazy">CSS3</span>
+                  <span class="stack-pill"><img class="stack-icon-img"
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg"
+                      alt="" width="18" height="18" loading="lazy">Tailwind CSS</span>
+                  <span class="stack-pill"><img class="stack-icon-img"
+                      src="https://cdn.simpleicons.org/greensock/88CE02" alt="" width="18" height="18"
+                      loading="lazy">GSAP</span>
+                  <span class="stack-pill"><img class="stack-icon-img"
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg" alt=""
+                      width="18" height="18" loading="lazy">Vite</span>
                 </div>
               </div>
 
@@ -240,11 +261,21 @@
               <div class="stack-box stack-box-wide">
                 <h3 class="stack-box-title">backend &amp; apis</h3>
                 <div class="stack-pills">
-                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="" width="18" height="18" loading="lazy">Node.js</span>
-                  <span class="stack-pill"><img class="stack-icon-img stack-icon-invert" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg" alt="" width="18" height="18" loading="lazy">Express</span>
-                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg" alt="" width="18" height="18" loading="lazy">FastAPI</span>
-                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.simpleicons.org/openapiinitiative/6BA539" alt="" width="18" height="18" loading="lazy">REST APIs</span>
-                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.simpleicons.org/jsonwebtokens/d63aff" alt="" width="18" height="18" loading="lazy">JWT / Auth</span>
+                  <span class="stack-pill"><img class="stack-icon-img"
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt=""
+                      width="18" height="18" loading="lazy">Node.js</span>
+                  <span class="stack-pill"><img class="stack-icon-img stack-icon-invert"
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg"
+                      alt="" width="18" height="18" loading="lazy">Express</span>
+                  <span class="stack-pill"><img class="stack-icon-img"
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg"
+                      alt="" width="18" height="18" loading="lazy">FastAPI</span>
+                  <span class="stack-pill"><img class="stack-icon-img"
+                      src="https://cdn.simpleicons.org/openapiinitiative/6BA539" alt="" width="18" height="18"
+                      loading="lazy">REST APIs</span>
+                  <span class="stack-pill"><img class="stack-icon-img"
+                      src="https://cdn.simpleicons.org/jsonwebtokens/d63aff" alt="" width="18" height="18"
+                      loading="lazy">JWT / Auth</span>
                 </div>
               </div>
 
@@ -252,11 +283,21 @@
               <div class="stack-box stack-box-md">
                 <h3 class="stack-box-title">ai &amp; data science</h3>
                 <div class="stack-pills">
-                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytorch/pytorch-original.svg" alt="" width="18" height="18" loading="lazy">PyTorch</span>
-                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tensorflow/tensorflow-original.svg" alt="" width="18" height="18" loading="lazy">TensorFlow</span>
-                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pandas/pandas-original.svg" alt="" width="18" height="18" loading="lazy">Pandas</span>
-                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/scikitlearn/scikitlearn-original.svg" alt="" width="18" height="18" loading="lazy">Scikit-learn</span>
-                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jupyter/jupyter-original.svg" alt="" width="18" height="18" loading="lazy">Jupyter</span>
+                  <span class="stack-pill"><img class="stack-icon-img"
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytorch/pytorch-original.svg"
+                      alt="" width="18" height="18" loading="lazy">PyTorch</span>
+                  <span class="stack-pill"><img class="stack-icon-img"
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tensorflow/tensorflow-original.svg"
+                      alt="" width="18" height="18" loading="lazy">TensorFlow</span>
+                  <span class="stack-pill"><img class="stack-icon-img"
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pandas/pandas-original.svg" alt=""
+                      width="18" height="18" loading="lazy">Pandas</span>
+                  <span class="stack-pill"><img class="stack-icon-img"
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/scikitlearn/scikitlearn-original.svg"
+                      alt="" width="18" height="18" loading="lazy">Scikit-learn</span>
+                  <span class="stack-pill"><img class="stack-icon-img"
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jupyter/jupyter-original.svg"
+                      alt="" width="18" height="18" loading="lazy">Jupyter</span>
                 </div>
               </div>
 
@@ -264,13 +305,27 @@
               <div class="stack-box stack-box-md">
                 <h3 class="stack-box-title">database &amp; tools</h3>
                 <div class="stack-pills">
-                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="" width="18" height="18" loading="lazy">PostgreSQL</span>
-                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg" alt="" width="18" height="18" loading="lazy">MongoDB</span>
-                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="" width="18" height="18" loading="lazy">Docker</span>
-                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="" width="18" height="18" loading="lazy">Git</span>
-                  <span class="stack-pill"><img class="stack-icon-img stack-icon-invert" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="" width="18" height="18" loading="lazy">GitHub</span>
-                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" alt="" width="18" height="18" loading="lazy">Figma</span>
-                  <span class="stack-pill"><img class="stack-icon-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" alt="" width="18" height="18" loading="lazy">Linux</span>
+                  <span class="stack-pill"><img class="stack-icon-img"
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg"
+                      alt="" width="18" height="18" loading="lazy">PostgreSQL</span>
+                  <span class="stack-pill"><img class="stack-icon-img"
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg"
+                      alt="" width="18" height="18" loading="lazy">MongoDB</span>
+                  <span class="stack-pill"><img class="stack-icon-img"
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt=""
+                      width="18" height="18" loading="lazy">Docker</span>
+                  <span class="stack-pill"><img class="stack-icon-img"
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt=""
+                      width="18" height="18" loading="lazy">Git</span>
+                  <span class="stack-pill"><img class="stack-icon-img stack-icon-invert"
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt=""
+                      width="18" height="18" loading="lazy">GitHub</span>
+                  <span class="stack-pill"><img class="stack-icon-img"
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" alt=""
+                      width="18" height="18" loading="lazy">Figma</span>
+                  <span class="stack-pill"><img class="stack-icon-img"
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" alt=""
+                      width="18" height="18" loading="lazy">Linux</span>
                 </div>
               </div>
             </div>
@@ -892,12 +947,14 @@
     <button type="button" class="ak-chat-popup-close" id="akChatPopupClose" aria-label="Dismiss greeting">×</button>
   </div>
 
-  <button type="button" class="ak-chat-launcher" id="akChatLauncher" aria-label="Open Ayush Kaneria Portfolio Assistant" aria-expanded="false" aria-controls="akChatWidget">
+  <button type="button" class="ak-chat-launcher" id="akChatLauncher" aria-label="Open Ayush Kaneria Portfolio Assistant"
+    aria-expanded="false" aria-controls="akChatWidget">
     <img src="./assets/chatbot-avatar.png" alt="AK Assistant" class="ak-chat-launcher-img">
     <span class="ak-chat-unread" id="akChatUnread" aria-hidden="true"></span>
   </button>
 
-  <aside class="ak-chat-widget" id="akChatWidget" role="dialog" aria-label="Ayush Kaneria Portfolio Assistant" aria-hidden="true">
+  <aside class="ak-chat-widget" id="akChatWidget" role="dialog" aria-label="Ayush Kaneria Portfolio Assistant"
+    aria-hidden="true">
     <header class="ak-chat-head">
       <div class="ak-chat-head-left">
         <div class="ak-chat-avatar" aria-hidden="true">
@@ -909,32 +966,26 @@
         </div>
       </div>
       <div class="ak-chat-head-actions">
-        <button type="button" class="ak-chat-head-btn" id="akChatResetBtn" title="Show main menu" aria-label="Show main menu">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
-            <path d="M3 3v5h5"/>
+        <button type="button" class="ak-chat-head-btn" id="akChatResetBtn" title="Show main menu"
+          aria-label="Show main menu">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
           </svg>
         </button>
-        <button type="button" class="ak-chat-head-btn ak-chat-close-btn" id="akChatCloseBtn" title="Close assistant" aria-label="Close assistant">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 6 6 18"/>
-            <path d="m6 6 12 12"/>
+        <button type="button" class="ak-chat-head-btn ak-chat-close-btn" id="akChatCloseBtn" title="Close assistant"
+          aria-label="Close assistant">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
           </svg>
         </button>
       </div>
     </header>
 
     <div class="ak-chat-messages" id="akChatMessages" role="log" aria-live="polite"></div>
-
-    <form class="ak-chat-composer" id="akChatForm">
-      <input type="text" id="akChatInput" class="ak-chat-input" placeholder="Ask anything about Ayush..." autocomplete="off" aria-label="Type your question">
-      <button type="submit" class="ak-chat-send" id="akChatSendBtn" aria-label="Send message">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="m22 2-7 20-4-9-9-4Z"/>
-          <path d="M22 2 11 13"/>
-        </svg>
-      </button>
-    </form>
 
     <footer class="ak-chat-footer">
       <span>Portfolio Guide · Ayush Kaneria</span>
