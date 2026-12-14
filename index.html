@@ -12,11 +12,19 @@
   <link rel="apple-touch-icon" href="./assets/favicon.png?v=8">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://db.onlinewebfonts.com" crossorigin>
+  <link rel="preload" as="image" href="./assets/ayush-portrait.webp?v=14" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="style" href="./css/style.min.css">
+  <link rel="stylesheet" href="./css/style.min.css">
   <link
     href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&family=Caprasimo&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
-    rel="stylesheet">
-  <link href="https://db.onlinewebfonts.com/c/53955962e852cbe2537077d0be4c19fe?family=Rushblade+Demo" rel="stylesheet">
-  <link rel="stylesheet" href="./css/style.css">
+    rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://db.onlinewebfonts.com/c/53955962e852cbe2537077d0be4c19fe?family=Rushblade+Demo" rel="stylesheet"
+    media="print" onload="this.media='all'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&family=Caprasimo&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://db.onlinewebfonts.com/c/53955962e852cbe2537077d0be4c19fe?family=Rushblade+Demo" rel="stylesheet">
+  </noscript>
 </head>
 
 <body>
@@ -74,15 +82,36 @@
       <a href="#skills">Skill</a>
       <a href="#music">Music</a>
     </nav>
-    <a href="#connect" class="pill-cta">
-      <span>Let's talk</span>
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
-        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M7 17 17 7"></path>
-        <path d="M7 7h10v10"></path>
-      </svg>
-    </a>
+    <div class="pill-actions">
+      <a href="#connect" class="pill-cta">
+        <span>Let's talk</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 17 17 7"></path>
+          <path d="M7 7h10v10"></path>
+        </svg>
+      </a>
+      <button type="button" class="mobile-menu-toggle" data-mobile-menu-toggle aria-expanded="false"
+        aria-controls="mobileNavDrawer" aria-label="Toggle navigation menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </div>
   </header>
+
+  <!-- Mobile Navigation Drawer (<=768px) -->
+  <nav class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile navigation" aria-hidden="true">
+    <a href="#project">Work</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skill</a>
+    <a href="#music">Piano</a>
+    <a href="#games">Games</a>
+    <a href="#connect">Contact</a>
+  </nav>
 
   <!-- Main Portfolio Canvas (Black Background After Loader) -->
   <main class="portfolio-main" id="portfolioMain" aria-hidden="true">
@@ -98,18 +127,30 @@
           <a href="#music">Piano</a>
           <a href="#connect">Contact</a>
         </nav>
+        <button type="button" class="mobile-menu-toggle mobile-menu-text-btn" data-mobile-menu-toggle aria-expanded="false"
+          aria-controls="mobileNavDrawer" aria-label="Toggle navigation menu">
+          <span class="mobile-menu-dot" aria-hidden="true"></span>
+          <span class="mobile-menu-label">MENU</span>
+        </button>
       </div>
 
-      <!-- Right-Side Dotted Portrait Bleeding Into Dark Canvas -->
-      <div class="lp-portrait-stage hero-portrait-wrap" id="heroPortrait">
-        <img src="./assets/ayush-portrait.png?v=14" alt="Ayush Kaneria studio portrait" class="hero-portrait-img">
-      </div>
+      <!-- Visual Hero Composition Group (Desktop: split left/right · Mobile: stacked portrait with bottom-overlay dot title) -->
+      <div class="lp-hero-visual-group">
+        <!-- Right-Side Dotted Portrait Bleeding Into Dark Canvas -->
+        <div class="lp-portrait-stage hero-portrait-wrap" id="heroPortrait">
+          <picture>
+            <source srcset="./assets/ayush-portrait.webp?v=14" type="image/webp">
+            <img src="./assets/ayush-portrait.png?v=14" width="854" height="1024" decoding="async" fetchpriority="high"
+              alt="Ayush Kaneria studio portrait" class="hero-portrait-img">
+          </picture>
+        </div>
 
-      <!-- Left-Aligned Monumental Interactive Dot-Matrix Wordmark -->
-      <div class="lp-stage hero-stage" id="heroStage">
-        <h1 class="lp-dot-heading" id="heroName" aria-label="Ayush Kaneria">
-          <canvas id="heroDotCanvas" class="lp-dot-canvas" role="img" aria-label="AYUSH KANERIA"></canvas>
-        </h1>
+        <!-- Left-Aligned Monumental Interactive Dot-Matrix Wordmark -->
+        <div class="lp-stage hero-stage" id="heroStage">
+          <h1 class="lp-dot-heading" id="heroName" aria-label="Ayush Kaneria">
+            <canvas id="heroDotCanvas" class="lp-dot-canvas" role="img" aria-label="AYUSH KANERIA"></canvas>
+          </h1>
+        </div>
       </div>
 
       <!-- Bottom 4-Column Editorial Strip -->
@@ -158,7 +199,11 @@
             </div>
 
             <div class="timeline-card timeline-card-logo">
-              <img src="assets/webytes-logo.png" alt="Webytes logo" class="timeline-logo-img" />
+              <picture>
+                <source srcset="./assets/webytes-logo.webp" type="image/webp">
+                <img src="assets/webytes-logo.png" width="200" height="200" loading="lazy" decoding="async"
+                  alt="Webytes logo" class="timeline-logo-img" />
+              </picture>
             </div>
           </div>
 
@@ -370,7 +415,7 @@
                     Track</button>
                   <span class="mono-meta">Grand piano · 18 keys</span>
                 </div>
-                <audio id="pianoThemeAudio" src="./assets/piano-theme.mp3" preload="auto" autoplay loop></audio>
+                <audio id="pianoThemeAudio" data-src="./assets/piano-theme.mp3" preload="none" loop></audio>
               </div>
 
               <div class="synth-keyboard" id="synthKeyboard">
@@ -497,7 +542,11 @@
           <!-- Card 1: Skylane -->
           <article class="pw-card">
             <div class="pw-thumb">
-              <img src="./assets/project-skylane.jpg" alt="Skylane flight booking web app preview" class="pw-thumb-img">
+              <picture>
+                <source srcset="./assets/project-skylane.webp" type="image/webp">
+                <img src="./assets/project-skylane.jpg" width="1024" height="472" loading="lazy" decoding="async"
+                  alt="Skylane flight booking web app preview" class="pw-thumb-img">
+              </picture>
             </div>
 
             <div class="pw-card-body">
@@ -532,7 +581,11 @@
           <!-- Card 2: Paris Voyage -->
           <article class="pw-card">
             <div class="pw-thumb">
-              <img src="./assets/project-paris.jpg" alt="Paris Voyage travel website preview" class="pw-thumb-img">
+              <picture>
+                <source srcset="./assets/project-paris.webp" type="image/webp">
+                <img src="./assets/project-paris.jpg" width="1024" height="474" loading="lazy" decoding="async"
+                  alt="Paris Voyage travel website preview" class="pw-thumb-img">
+              </picture>
             </div>
 
             <div class="pw-card-body">
@@ -642,7 +695,13 @@
               </div>
               <div class="ac-foot">
                 <div class="ac-meta">
-                  <span class="ac-icon"><img src="./assets/orbit-icon.png" alt="Orbit Dodge icon"></span>
+                  <span class="ac-icon">
+                    <picture>
+                      <source srcset="./assets/orbit-icon.webp" type="image/webp">
+                      <img src="./assets/orbit-icon.png" width="160" height="160" loading="lazy" decoding="async"
+                        alt="Orbit Dodge icon">
+                    </picture>
+                  </span>
                   <h3 class="ac-title">Orbit Dodge</h3>
                 </div>
               </div>
@@ -664,7 +723,13 @@
               </div>
               <div class="ac-foot">
                 <div class="ac-meta">
-                  <span class="ac-icon"><img src="./assets/snake-icon.png" alt="Apple and Snake icon"></span>
+                  <span class="ac-icon">
+                    <picture>
+                      <source srcset="./assets/snake-icon.webp" type="image/webp">
+                      <img src="./assets/snake-icon.png" width="160" height="160" loading="lazy" decoding="async"
+                        alt="Apple and Snake icon">
+                    </picture>
+                  </span>
                   <h3 class="ac-title">Apple and Snake</h3>
                 </div>
               </div>
@@ -716,14 +781,20 @@
               <div class="ac-art ac-art-blitz">
                 <span class="ac-badge">Aim · 30s</span>
                 <svg viewBox="0 0 280 140" preserveAspectRatio="xMidYMid slice" class="ac-scene" aria-hidden="true">
-                  <image href="./assets/target-shield.png" x="106" y="36" width="68" height="68" />
+                  <image href="./assets/target-shield.webp" x="106" y="36" width="68" height="68" />
                   <line x1="90" y1="70" x2="190" y2="70" stroke="rgba(255,255,255,0.28)" stroke-width="1" />
                   <line x1="140" y1="20" x2="140" y2="120" stroke="rgba(255,255,255,0.28)" stroke-width="1" />
                 </svg>
               </div>
               <div class="ac-foot">
                 <div class="ac-meta">
-                  <span class="ac-icon"><img src="./assets/target-shield.png" alt="Target Blitz icon"></span>
+                  <span class="ac-icon">
+                    <picture>
+                      <source srcset="./assets/target-shield.webp" type="image/webp">
+                      <img src="./assets/target-shield.png" width="160" height="160" loading="lazy" decoding="async"
+                        alt="Target Blitz icon">
+                    </picture>
+                  </span>
                   <h3 class="ac-title">Target Blitz</h3>
                 </div>
               </div>
@@ -820,13 +891,19 @@
   <nav class="side-dock" id="sideDock" aria-label="Primary navigation and social links">
     <!-- 1. Home -->
     <a href="#top" class="dock-item dock-home is-active" data-tooltip="Home" aria-label="Home">
-      <img src="./assets/home-logo.png" alt="Home" class="dock-home-img">
+      <picture>
+        <source srcset="./assets/home-logo.webp" type="image/webp">
+        <img src="./assets/home-logo.png" width="160" height="160" decoding="async" alt="Home" class="dock-home-img">
+      </picture>
     </a>
 
     <!-- 2. Project (P Logo — Opens In-Portfolio Genie Window) -->
     <a href="#project" class="dock-item dock-project" id="dockProjectBtn" data-tooltip="Project" aria-label="Project"
       aria-expanded="false">
-      <img src="./assets/p-logo.png" alt="Project" class="dock-p-img">
+      <picture>
+        <source srcset="./assets/p-logo.webp" type="image/webp">
+        <img src="./assets/p-logo.png" width="128" height="142" decoding="async" alt="Project" class="dock-p-img">
+      </picture>
     </a>
 
     <div class="dock-divider" role="separator"></div>
@@ -933,7 +1010,10 @@
     <!-- 9. Games (VI Logo — Opens In-Portfolio Games Window) -->
     <a href="#games" class="dock-item dock-games" id="dockGamesBtn" data-tooltip="Games" aria-label="Games"
       aria-expanded="false">
-      <img src="./assets/vi-logo.png" alt="Games" class="dock-vi-img">
+      <picture>
+        <source srcset="./assets/vi-logo.webp" type="image/webp">
+        <img src="./assets/vi-logo.png" width="160" height="124" decoding="async" alt="Games" class="dock-vi-img">
+      </picture>
     </a>
   </nav>
 
@@ -949,7 +1029,11 @@
 
   <button type="button" class="ak-chat-launcher" id="akChatLauncher" aria-label="Open Ayush Kaneria Portfolio Assistant"
     aria-expanded="false" aria-controls="akChatWidget">
-    <img src="./assets/chatbot-avatar.png" alt="AK Assistant" class="ak-chat-launcher-img">
+    <picture>
+      <source srcset="./assets/chatbot-avatar.webp" type="image/webp">
+      <img src="./assets/chatbot-avatar.png" width="160" height="160" loading="lazy" decoding="async"
+        alt="AK Assistant" class="ak-chat-launcher-img">
+    </picture>
     <span class="ak-chat-unread" id="akChatUnread" aria-hidden="true"></span>
   </button>
 
@@ -958,7 +1042,11 @@
     <header class="ak-chat-head">
       <div class="ak-chat-head-left">
         <div class="ak-chat-avatar" aria-hidden="true">
-          <img src="./assets/chatbot-avatar.png" alt="" class="ak-chat-avatar-img">
+          <picture>
+            <source srcset="./assets/chatbot-avatar.webp" type="image/webp">
+            <img src="./assets/chatbot-avatar.png" width="160" height="160" loading="lazy" decoding="async" alt=""
+              class="ak-chat-avatar-img">
+          </picture>
         </div>
         <div class="ak-chat-head-meta">
           <strong class="ak-chat-title">Jarvis</strong>
@@ -992,9 +1080,9 @@
     </footer>
   </aside>
 
-  <script src="./js/arcade.js"></script>
-  <script src="./js/main.js"></script>
-  <script src="./js/chatbot.js"></script>
+  <script src="./js/arcade.min.js" defer></script>
+  <script src="./js/main.min.js" defer></script>
+  <script src="./js/chatbot.min.js" defer></script>
 </body>
 
 </html>

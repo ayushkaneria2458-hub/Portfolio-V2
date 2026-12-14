@@ -101,6 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function applyTargetsFromPointer(clientX, clientY) {
       const mobile = isMobileHorizontal();
+      const compactMobile = window.innerWidth <= 520;
       const pointerPos = mobile ? clientX : clientY;
 
       items.forEach((item, i) => {
@@ -111,9 +112,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const weight = ratio > 0 ? 0.5 * (1 - Math.cos(Math.PI * ratio)) : 0;
         const popWeight = Math.pow(weight, 2.4);
 
-        state[i].targetScale = 1 + MAX_EXTRA_SCALE * weight;
-        state[i].targetPop = (mobile ? -9 : MAX_POP) * popWeight;
-        state[i].targetPad = MAX_PAD * weight;
+        state[i].targetScale = 1 + (compactMobile ? 0.18 : MAX_EXTRA_SCALE) * weight;
+        state[i].targetPop = (mobile ? (compactMobile ? -5 : -9) : MAX_POP) * popWeight;
+        state[i].targetPad = (compactMobile ? 1.5 : MAX_PAD) * weight;
       });
     }
 
@@ -326,7 +327,7 @@ document.addEventListener('DOMContentLoaded', () => {
               y: hasAssembled ? y : y + Math.sin(angle) * dist,
               vx: 0,
               vy: 0,
-              delay: (x / LOGICAL_W) * 320 + ((y % 40) * 2.5),
+              delay: (x / LOGICAL_W) * 160 + ((y % 40) * 1.2),
               alpha: hasAssembled ? 1 : 0
             });
           }
@@ -342,19 +343,23 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.clearRect(0, 0, LOGICAL_W, LOGICAL_H);
       ctx.fillStyle = isLight ? '#171717' : '#f2f2f2';
 
-      let stillMoving = false;
-      const elapsed = hasAssembled ? (now - assemblyStart) : 0;
+      if (!hasAssembled) {
+        dotRafId = null;
+        return;
+      }
 
+      let stillMoving = false;
+      const elapsed = now - assemblyStart;
+      const motionAllowed = !document.body.classList.contains('motion-reduced');
+      const partialDots = [];
+
+      ctx.beginPath();
       for (let i = 0; i < dots.length; i += 1) {
         const d = dots[i];
 
-        if (!hasAssembled) {
-          continue;
-        }
-
         if (d.alpha < 1) {
           if (elapsed >= d.delay) {
-            d.alpha = Math.min(1, d.alpha + 0.085);
+            d.alpha = Math.min(1, d.alpha + 0.16);
             stillMoving = true;
           } else {
             stillMoving = true;
@@ -362,7 +367,6 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         }
 
-        const motionAllowed = !document.body.classList.contains('motion-reduced');
         if (!motionAllowed) {
           d.x = d.ox;
           d.y = d.oy;
@@ -381,8 +385,8 @@ document.addEventListener('DOMContentLoaded', () => {
             }
           }
 
-          d.vx += (d.ox - d.x) * 0.092;
-          d.vy += (d.oy - d.y) * 0.092;
+          d.vx += (d.ox - d.x) * 0.12;
+          d.vy += (d.oy - d.y) * 0.12;
           d.vx *= 0.78;
           d.vy *= 0.78;
           d.x += d.vx;
@@ -403,6 +407,17 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         }
 
+        if (d.alpha >= 1) {
+          ctx.moveTo(d.x + DOT_R, d.y);
+          ctx.arc(d.x, d.y, DOT_R, 0, Math.PI * 2);
+        } else {
+          partialDots.push(d);
+        }
+      }
+      ctx.fill();
+
+      for (let i = 0; i < partialDots.length; i += 1) {
+        const d = partialDots[i];
         ctx.globalAlpha = d.alpha;
         ctx.beginPath();
         ctx.arc(d.x, d.y, DOT_R, 0, Math.PI * 2);
@@ -423,32 +438,115 @@ document.addEventListener('DOMContentLoaded', () => {
 
     triggerDotAssembly = () => {
       if (hasAssembled) return;
+      if (dots.length === 0) buildDotMatrix();
       hasAssembled = true;
       assemblyStart = performance.now();
       redrawHeroDots();
     };
 
-    buildDotMatrix();
+    let matrixBuiltWithAntonio = false;
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
-        buildDotMatrix();
-        redrawHeroDots();
+        if (!matrixBuiltWithAntonio) {
+          matrixBuiltWithAntonio = true;
+          buildDotMatrix();
+          redrawHeroDots();
+        }
       });
+    } else {
+      buildDotMatrix();
     }
 
     const heroElForDots = document.getElementById('top');
-    if (heroElForDots) {
-      heroElForDots.addEventListener('pointermove', (e) => {
-        if (e.pointerType === 'touch' || document.body.classList.contains('is-loading')) return;
-        const rect = heroDotCanvas.getBoundingClientRect();
-        if (rect.width <= 0 || rect.height <= 0) return;
-        pointerX = ((e.clientX - rect.left) / rect.width) * LOGICAL_W;
-        pointerY = ((e.clientY - rect.top) / rect.height) * LOGICAL_H;
-        pointerActive = true;
+    let touchReleaseTimer = null;
+
+    function updateDotPointer(clientX, clientY) {
+      if (document.body.classList.contains('is-loading')) return false;
+      const rect = heroDotCanvas.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return false;
+      pointerX = ((clientX - rect.left) / rect.width) * LOGICAL_W;
+      pointerY = ((clientY - rect.top) / rect.height) * LOGICAL_H;
+      pointerActive = true;
+      redrawHeroDots();
+      return true;
+    }
+
+    function releaseTouchDots(delayMs = 240) {
+      if (touchReleaseTimer) clearTimeout(touchReleaseTimer);
+      touchReleaseTimer = setTimeout(() => {
+        touchReleaseTimer = null;
+        pointerActive = false;
         redrawHeroDots();
+      }, delayMs);
+    }
+
+    heroDotCanvas.addEventListener('pointerdown', (e) => {
+      if (touchReleaseTimer) {
+        clearTimeout(touchReleaseTimer);
+        touchReleaseTimer = null;
+      }
+      updateDotPointer(e.clientX, e.clientY);
+    }, { passive: true });
+
+    heroDotCanvas.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch' && !pointerActive) return;
+      if (touchReleaseTimer) {
+        clearTimeout(touchReleaseTimer);
+        touchReleaseTimer = null;
+      }
+      updateDotPointer(e.clientX, e.clientY);
+    }, { passive: true });
+
+    heroDotCanvas.addEventListener('touchstart', (e) => {
+      if (!e.touches || !e.touches[0]) return;
+      if (touchReleaseTimer) {
+        clearTimeout(touchReleaseTimer);
+        touchReleaseTimer = null;
+      }
+      updateDotPointer(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+
+    heroDotCanvas.addEventListener('touchmove', (e) => {
+      if (!e.touches || !e.touches[0]) return;
+      if (touchReleaseTimer) {
+        clearTimeout(touchReleaseTimer);
+        touchReleaseTimer = null;
+      }
+      updateDotPointer(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+
+    window.addEventListener('pointerup', (e) => {
+      if (e.pointerType === 'touch' && pointerActive) releaseTouchDots(240);
+    }, { passive: true });
+
+    window.addEventListener('pointercancel', (e) => {
+      if (e.pointerType === 'touch' && pointerActive) releaseTouchDots(120);
+    }, { passive: true });
+
+    window.addEventListener('touchend', () => {
+      if (pointerActive) releaseTouchDots(240);
+    }, { passive: true });
+
+    if (heroElForDots) {
+      heroElForDots.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'touch') return;
+        const rect = heroDotCanvas.getBoundingClientRect();
+        if (e.clientX >= rect.left - 36 && e.clientX <= rect.right + 36 && e.clientY >= rect.top - 36 && e.clientY <= rect.bottom + 36) {
+          if (touchReleaseTimer) {
+            clearTimeout(touchReleaseTimer);
+            touchReleaseTimer = null;
+          }
+          updateDotPointer(e.clientX, e.clientY);
+        }
       }, { passive: true });
 
-      heroElForDots.addEventListener('pointerleave', () => {
+      heroElForDots.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
+        updateDotPointer(e.clientX, e.clientY);
+      }, { passive: true });
+
+      heroElForDots.addEventListener('pointerleave', (e) => {
+        if (e.pointerType === 'touch') return;
         pointerActive = false;
         redrawHeroDots();
       });
@@ -528,8 +626,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (scrollProgressEl) {
-      const pct = Math.min(100, Math.max(0, (scrollY / maxScroll) * 100));
-      scrollProgressEl.style.width = `${pct.toFixed(2)}%`;
+      const ratio = Math.min(1, Math.max(0, scrollY / maxScroll));
+      scrollProgressEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
 
     if (heroPillNav) {
@@ -639,6 +737,50 @@ document.addEventListener('DOMContentLoaded', () => {
     applyScrollVisuals(window.scrollY || 0);
   }, { passive: true });
 
+  // Mobile Navigation Drawer Controller (<=768px)
+  const mobileDrawer = document.getElementById('mobileNavDrawer');
+  const mobileMenuToggles = Array.from(document.querySelectorAll('[data-mobile-menu-toggle]'));
+  let mobileMenuOpen = false;
+
+  function setMobileMenu(open) {
+    if (!mobileDrawer) return;
+    mobileMenuOpen = Boolean(open);
+    mobileDrawer.classList.toggle('is-open', mobileMenuOpen);
+    mobileDrawer.setAttribute('aria-hidden', String(!mobileMenuOpen));
+    mobileMenuToggles.forEach((btn) => {
+      btn.classList.toggle('is-open', mobileMenuOpen);
+      btn.setAttribute('aria-expanded', String(mobileMenuOpen));
+    });
+  }
+
+  if (mobileDrawer && mobileMenuToggles.length > 0) {
+    mobileMenuToggles.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setMobileMenu(!mobileMenuOpen);
+      });
+    });
+
+    mobileDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMobileMenu(false));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!mobileMenuOpen) return;
+      if (mobileDrawer.contains(e.target)) return;
+      if (mobileMenuToggles.some((btn) => btn.contains(e.target))) return;
+      setMobileMenu(false);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileMenuOpen) setMobileMenu(false);
+    });
+
+    window.addEventListener('resize', () => {
+      if (mobileMenuOpen && window.innerWidth > 768) setMobileMenu(false);
+    });
+  }
+
   // Cancel momentum wheel animation if an internal hash anchor is clicked
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', () => {
@@ -689,11 +831,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const duration = 620;
 
     function draw(now) {
-      const t = (now - start) / duration;
+      const t = Math.max(0, (now - start) / duration);
       spatialFxCtx.clearRect(0, 0, spatialFxCanvas.width, spatialFxCanvas.height);
       if (t >= 1) return;
 
-      const r = t * Math.max(spatialFxCanvas.width, spatialFxCanvas.height) * 0.65;
+      const r = Math.max(0, t * Math.max(spatialFxCanvas.width, spatialFxCanvas.height) * 0.65);
       spatialFxCtx.beginPath();
       spatialFxCtx.arc(x, y, r, 0, Math.PI * 2);
       spatialFxCtx.strokeStyle = accent;
@@ -1156,7 +1298,7 @@ document.addEventListener('DOMContentLoaded', () => {
     pauseThemeForPiano();
     playPianoNote(freq, 2.35, 0.22);
     if (synthDisplay && note) {
-      synthDisplay.textContent = `${note} · ${freq.toFixed(2)} Hz`;
+      synthDisplay.textContent = `${note} Â· ${freq.toFixed(2)} Hz`;
     }
     keyEl.classList.add('is-pressed');
     setTimeout(() => keyEl.classList.remove('is-pressed'), 180);
@@ -1188,13 +1330,20 @@ document.addEventListener('DOMContentLoaded', () => {
     let pianoResumeTimer = null;
 
     function syncThemeBtn(playing) {
-      pianoThemeBtn.textContent = playing ? '⏸ Pause Track' : '▶ Listen Track';
+      pianoThemeBtn.textContent = playing ? 'â¸ Pause Track' : 'â–¶ Listen Track';
       pianoThemeBtn.classList.toggle('is-playing', playing);
       pianoThemeBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
     }
 
+    function ensureAudioSrc() {
+      if (!pianoThemeAudio.getAttribute('src') && pianoThemeAudio.dataset.src) {
+        pianoThemeAudio.src = pianoThemeAudio.dataset.src;
+      }
+    }
+
     function tryStartTheme() {
       if (userPausedTheme || pausedByPiano || !pianoThemeAudio.paused) return;
+      ensureAudioSrc();
       pianoThemeAudio.play().then(() => {
         syncThemeBtn(true);
         document.removeEventListener('pointerdown', onFirstGesture);
@@ -1229,9 +1378,8 @@ document.addEventListener('DOMContentLoaded', () => {
       tryStartTheme();
     }
 
-    // Start only after the loader finishes; fall back to first tap/click/scroll/key if browser blocks unmuted autoplay
+    // Wait for first interaction before fetching the 3.7 MB MP3 so initial page load stays fast
     startThemeAfterLoader = () => {
-      tryStartTheme();
       document.addEventListener('pointerdown', onFirstGesture, { passive: true });
       document.addEventListener('touchstart', onFirstGesture, { passive: true });
       document.addEventListener('keydown', onFirstGesture, { passive: true });
@@ -1243,6 +1391,7 @@ document.addEventListener('DOMContentLoaded', () => {
       pausedByPiano = false;
       if (pianoThemeAudio.paused) {
         userPausedTheme = false;
+        ensureAudioSrc();
         pianoThemeAudio.play().then(() => syncThemeBtn(true)).catch(() => { });
       } else {
         userPausedTheme = true;
@@ -1338,7 +1487,7 @@ document.addEventListener('DOMContentLoaded', () => {
               if (gameBestEl) gameBestEl.textContent = String(bestScore);
               try { localStorage.setItem('ak_echo_best', String(bestScore)); } catch (e) { }
             }
-            if (gameStatusEl) gameStatusEl.textContent = 'Clean match â€” next round';
+            if (gameStatusEl) gameStatusEl.textContent = 'Clean match Ã¢â‚¬â€ next round';
             isPlayingBack = true;
             const t = setTimeout(playNextRound, 650);
             playbackTimers.push(t);
@@ -1458,7 +1607,7 @@ document.addEventListener('DOMContentLoaded', () => {
         statusMsgEl.classList.add('is-complete');
         scheduleLoaderTimeout(dismissLoader, 750);
       }
-      progressBarEl.style.width = `${progress}%`;
+      progressBarEl.style.transform = `scaleX(${(progress / 100).toFixed(3)})`;
       percentEl.textContent = `${progress}%`;
     }, 35);
   }

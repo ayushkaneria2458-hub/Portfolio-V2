@@ -28,8 +28,13 @@
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       const rect = canvas.getBoundingClientRect();
       if (rect.width > 0 && rect.height > 0) {
-        H = 440;
-        W = Math.max(360, Math.round(H * (rect.width / rect.height)));
+        if (rect.width < rect.height) {
+          W = 420;
+          H = Math.max(420, Math.round(W * (rect.height / rect.width)));
+        } else {
+          H = 440;
+          W = Math.max(440, Math.round(H * (rect.width / rect.height)));
+        }
       }
       canvas.width = W * dpr;
       canvas.height = H * dpr;
@@ -123,11 +128,13 @@
       ctx.fillStyle = 'rgba(10, 10, 14, 0.72)';
       ctx.fillRect(0, 0, W, H);
       ctx.textAlign = 'center';
+      const titlePx = Math.max(20, Math.min(30, Math.round(W * 0.068)));
+      const subPx = Math.max(11, Math.min(14, Math.round(W * 0.032)));
       ctx.fillStyle = '#ffffff';
-      ctx.font = '700 30px "Plus Jakarta Sans", sans-serif';
+      ctx.font = `700 ${titlePx}px "Plus Jakarta Sans", sans-serif`;
       ctx.fillText(main, W / 2, H / 2 - 12);
       ctx.fillStyle = '#c8f04d';
-      ctx.font = '500 14px "JetBrains Mono", monospace';
+      ctx.font = `500 ${subPx}px "JetBrains Mono", monospace`;
       ctx.fillText(sub, W / 2, H / 2 + 22);
       ctx.textAlign = 'left';
     }
@@ -474,9 +481,19 @@
 
     // ================= GAME 4: FLAPPY BIRD =================
     function createFlappyBird() {
-      const GROUND_H = 34;
+      const isPortrait = W < H;
+      const GROUND_H = Math.max(40, Math.round(H * 0.11));
       const PLAY_H = H - GROUND_H;
-      let py = PLAY_H * 0.46;
+      const BIRD_X = Math.max(84, Math.round(W * (isPortrait ? 0.25 : 0.2)));
+      const physScale = Math.max(1, PLAY_H / 406);
+      const FLAP_VEL = -325 * Math.sqrt(physScale);
+      const GRAVITY = 940 * physScale;
+      const PIPE_SPEED = isPortrait ? 168 : 185;
+      const SPAWN_SEC = isPortrait ? 1.56 : 1.48;
+      const PIPE_W = isPortrait ? 52 : 54;
+      const GAP_H = Math.round(124 * Math.min(1.42, Math.sqrt(physScale)));
+
+      let py = PLAY_H * 0.45;
       let pvy = 0;
       let pipes = [];
       let spawnT = 0;
@@ -488,7 +505,7 @@
       function flap() {
         if (!alive) { start(); return; }
         started = true;
-        pvy = -325;
+        pvy = FLAP_VEL;
         beep(523.25, 0.08);
       }
 
@@ -496,7 +513,7 @@
       onKeyPress = (k) => { if (k === ' ' || k === 'arrowup' || k === 'w') flap(); };
 
       function start() {
-        py = PLAY_H * 0.46;
+        py = PLAY_H * 0.45;
         pvy = 0;
         pipes = [];
         spawnT = 0.25;
@@ -535,28 +552,29 @@
 
       return {
         title: 'Flappy Bird',
-        hint: 'Click or press Space / Up arrow to flap through the green pipes',
+        hint: 'Tap, click, or press Space to fly through the green pipes',
         restart: start,
         tick(dt) {
           wingT += dt * 14;
-          if (alive) scrollX = (scrollX + 185 * dt) % 24;
+          if (alive) scrollX = (scrollX + PIPE_SPEED * dt) % 24;
 
           if (alive && started) {
-            pvy += 940 * dt;
+            pvy += GRAVITY * dt;
             py += pvy * dt;
 
             spawnT -= dt;
             if (spawnT <= 0) {
-              const gapH = 120;
-              const gapY = 58 + Math.random() * (PLAY_H - 116 - gapH);
-              pipes.push({ x: W + 30, w: 54, gapY, gapH, passed: false });
-              spawnT = 1.48;
+              const margin = Math.max(54, Math.round(PLAY_H * 0.11));
+              const range = Math.max(20, PLAY_H - margin * 2 - GAP_H);
+              const gapY = margin + Math.random() * range;
+              pipes.push({ x: W + 30, w: PIPE_W, gapY, gapH: GAP_H, passed: false });
+              spawnT = SPAWN_SEC;
             }
 
             for (let i = pipes.length - 1; i >= 0; i -= 1) {
               const g = pipes[i];
-              g.x -= 185 * dt;
-              if (!g.passed && g.x + g.w < 140) {
+              g.x -= PIPE_SPEED * dt;
+              if (!g.passed && g.x + g.w < BIRD_X) {
                 g.passed = true;
                 setScore(score + 1);
                 beep(783.99, 0.1);
@@ -565,11 +583,11 @@
                 pipes.splice(i, 1);
                 continue;
               }
-              if (140 + 13 > g.x && 140 - 13 < g.x + g.w) {
+              if (BIRD_X + 13 > g.x && BIRD_X - 13 < g.x + g.w) {
                 if (py - 11 < g.gapY || py + 11 > g.gapY + g.gapH) {
                   alive = false;
                   beep(146.83, 0.26);
-                  spawnBurst(140, py, '#f7d02c', 18, 200);
+                  spawnBurst(BIRD_X, py, '#f7d02c', 18, 200);
                 }
               }
             }
@@ -578,7 +596,7 @@
               alive = false;
               py = Math.min(PLAY_H - 12, Math.max(12, py));
               beep(146.83, 0.26);
-              spawnBurst(140, py, '#f7d02c', 18, 200);
+              spawnBurst(BIRD_X, py, '#f7d02c', 18, 200);
             }
           }
 
@@ -644,8 +662,8 @@
 
           // 7. Classic Flappy Bird sprite with tilt & flapping wing
           ctx.save();
-          ctx.translate(140, py);
-          const tilt = started ? Math.max(-0.45, Math.min(1.05, pvy / 460)) : Math.sin(wingT * 0.25) * 0.08;
+          ctx.translate(BIRD_X, py);
+          const tilt = started ? Math.max(-0.45, Math.min(1.05, pvy / (460 * Math.sqrt(physScale)))) : Math.sin(wingT * 0.25) * 0.08;
           ctx.rotate(tilt);
 
           // Body
@@ -685,8 +703,8 @@
           ctx.restore();
 
           updateAndDrawParticles(dt);
-          if (!started && alive) drawOverlayText('Flappy Bird', 'Click or press Space to fly');
-          if (!alive) drawOverlayText(`Score: ${score}`, 'Click or press Space to fly again');
+          if (!started && alive) drawOverlayText('Flappy Bird', 'Tap, click, or press Space to fly');
+          if (!alive) drawOverlayText(`Score: ${score}`, 'Tap, click, or press Space to fly again');
         }
       };
     }
@@ -867,14 +885,17 @@
       if (restartBtn) restartBtn.hidden = false;
       if (gamesWindow) gamesWindow.classList.add('is-playing-game');
       if (gamesBackdrop) gamesBackdrop.classList.add('is-game-fullscreen');
-      syncCanvasSize();
 
       best = loadBest(id);
       if (bestEl) bestEl.textContent = String(best);
 
+      syncCanvasSize();
       currentEngine = factory();
       if (titleEl) titleEl.textContent = currentEngine.title;
       if (hintEl) hintEl.textContent = currentEngine.hint;
+      requestAnimationFrame(() => {
+        if (!stage.hidden && activeId && activeId !== 'echo') syncCanvasSize();
+      });
 
       lastTime = performance.now();
       fpsFrames = 0;
@@ -938,6 +959,15 @@
         syncCanvasSize();
       }
     });
+
+    if (typeof ResizeObserver === 'function' && canvasWrap) {
+      const canvasRo = new ResizeObserver(() => {
+        if (!stage.hidden && activeId && activeId !== 'echo') {
+          syncCanvasSize();
+        }
+      });
+      canvasRo.observe(canvasWrap);
+    }
 
     document.addEventListener('keydown', (e) => {
       if (!document.body.classList.contains('is-modal-open') || stage.hidden || activeId === 'echo') return;
