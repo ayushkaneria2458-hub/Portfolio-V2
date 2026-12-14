@@ -2980,10 +2980,12 @@ body.theme-light .synth-key.key-black {
 }
 
 .connect-pills {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  max-width: 480px;
   gap: 12px;
+  align-items: stretch;
 }
 
 .connect-pill {
@@ -2991,9 +2993,11 @@ body.theme-light .synth-key.key-black {
   overflow: hidden;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  width: 100%;
   gap: 8px;
-  height: 40px;
-  padding: 0 18px;
+  height: 42px;
+  padding: 0 16px;
   border-radius: 9999px;
   background-color: var(--bg-card);
   border: 1px solid var(--border-hairline);
@@ -3002,6 +3006,7 @@ body.theme-light .synth-key.key-black {
   font-size: 12px;
   font-weight: 500;
   text-decoration: none;
+  white-space: nowrap;
   z-index: 1;
   transition:
     transform 0.28s var(--ease-out),
@@ -5409,7 +5414,7 @@ body.theme-light ::-webkit-scrollbar-thumb:hover {
 
 @media (max-width: 768px) {
   .portfolio-shell {
-    padding: 0 18px 96px;
+    padding: 0 18px;
   }
 
   .chapter {
@@ -5438,7 +5443,7 @@ body.theme-light ::-webkit-scrollbar-thumb:hover {
   }
 
   .site-footer {
-    padding-bottom: 96px;
+    padding: 20px 68px 74px 0;
     text-align: left;
   }
 }
@@ -5487,7 +5492,7 @@ body.theme-light ::-webkit-scrollbar-thumb:hover {
   }
 
   .portfolio-shell {
-    padding: 0 14px 96px;
+    padding: 0 14px;
   }
 
   .side-dock {
@@ -5641,6 +5646,9 @@ body.theme-light ::-webkit-scrollbar-thumb:hover {
   .ak-menu-row {
     overflow-wrap: anywhere;
   }
+  .site-footer {
+    padding: 18px 64px 68px 0;
+  }
 }
 
 @media (max-height: 640px) and (max-width: 768px) {
@@ -5664,6 +5672,34 @@ body.theme-light ::-webkit-scrollbar-thumb:hover {
   }
 }
 
+@media (max-width: 480px) {
+  .connect-pills {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 100%;
+    gap: 8px;
+  }
+
+  .connect-pill {
+    height: 42px;
+    padding: 0 8px;
+    gap: 5px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 359px) {
+  .connect-pills {
+    gap: 6px;
+  }
+
+  .connect-pill {
+    height: 40px;
+    padding: 0 6px;
+    gap: 4px;
+    font-size: 10.5px;
+  }
+}
+
 @media (max-width: 375px) {
   .pill-brand {
     font-size: clamp(16px, 4.8vw, 18px);
@@ -5679,14 +5715,5 @@ body.theme-light ::-webkit-scrollbar-thumb:hover {
   .mobile-menu-toggle {
     width: 36px;
     height: 36px;
-  }
-
-  .connect-pills {
-    gap: 8px;
-  }
-
-  .connect-pill {
-    padding: 0 14px;
-    height: 38px;
   }
 }
