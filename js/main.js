@@ -1298,7 +1298,7 @@ document.addEventListener('DOMContentLoaded', () => {
     pauseThemeForPiano();
     playPianoNote(freq, 2.35, 0.22);
     if (synthDisplay && note) {
-      synthDisplay.textContent = `${note} Â· ${freq.toFixed(2)} Hz`;
+      synthDisplay.textContent = `${note} \u00B7 ${freq.toFixed(2)} Hz`;
     }
     keyEl.classList.add('is-pressed');
     setTimeout(() => keyEl.classList.remove('is-pressed'), 180);
