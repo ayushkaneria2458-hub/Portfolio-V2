@@ -4139,7 +4139,7 @@ body.theme-light .pw-heading-green {
   font-size: 16px;
   line-height: 1;
   cursor: pointer;
-  touch-action: manipulation;
+  touch-action: none;
   -webkit-tap-highlight-color: transparent;
   transition: transform 0.08s ease, background-color 0.08s ease, border-color 0.08s ease, color 0.08s ease;
 }
@@ -4165,7 +4165,8 @@ body.theme-light .snake-pad-btn.is-active {
   color: #3f6212;
 }
 
-@media (max-width: 1024px), (pointer: coarse) {
+@media (max-width: 1024px),
+(pointer: coarse) {
   .snake-touch-controls:not([hidden]) {
     display: grid;
     grid-template-columns: repeat(3, 52px);

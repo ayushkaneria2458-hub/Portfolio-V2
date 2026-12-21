@@ -56,12 +56,18 @@
     const keys = new Set();
     let mouseX = W / 2;
     let mouseY = H / 2;
+    let cachedRect = null;
     let pointerDown = false;
     let onCanvasClick = null;
     let onKeyPress = null;
     let onDirInput = null;
     let swipeOrigin = null;
-    let swipeHandled = false;
+
+    function updateCachedRect() {
+      const rect = canvas.getBoundingClientRect();
+      cachedRect = (rect.width > 0 && rect.height > 0) ? rect : null;
+      return cachedRect;
+    }
 
     function beep(freq, dur = 0.14) {
       if (typeof playNote === 'function') playNote(freq, dur, 0.14);
@@ -325,11 +331,43 @@
       let oy = Math.floor((H - ROWS * CELL) / 2);
       let snake = [];
       let prevSnake = [];
+      let pts = [];
       let dir = { x: 1, y: 0 };
-      let nextDir = { x: 1, y: 0 };
+      const dirQueue = [];
       let food = { x: 10, y: 10 };
       let stepTimer = 0;
       let alive = true;
+
+      // Offscreen cached checkerboard canvas (1 drawImage/frame instead of 700-900 fillRects/frame)
+      const bgCanvas = document.createElement('canvas');
+      const bgCtx = bgCanvas.getContext('2d', { alpha: false });
+      let bgW = 0;
+      let bgH = 0;
+      let bgCols = 0;
+      let bgRows = 0;
+
+      function rebuildBg() {
+        if (bgW === W && bgH === H && bgCols === COLS && bgRows === ROWS) return;
+        bgW = W;
+        bgH = H;
+        bgCols = COLS;
+        bgRows = ROWS;
+        bgCanvas.width = W;
+        bgCanvas.height = H;
+        bgCtx.fillStyle = '#090a0f';
+        bgCtx.fillRect(0, 0, W, H);
+        bgCtx.fillStyle = '#0a0c0e';
+        bgCtx.fillRect(ox, oy, COLS * CELL, ROWS * CELL);
+        bgCtx.fillStyle = '#0f1215';
+        for (let r = 0; r < ROWS; r += 1) {
+          for (let c = (r & 1) ? 0 : 1; c < COLS; c += 2) {
+            bgCtx.fillRect(ox + c * CELL, oy + r * CELL, CELL, CELL);
+          }
+        }
+        bgCtx.strokeStyle = '#00e5ff';
+        bgCtx.lineWidth = 2;
+        bgCtx.strokeRect(ox + 1, oy + 1, COLS * CELL - 2, ROWS * CELL - 2);
+      }
 
       function syncGrid() {
         const nextCols = Math.max(8, Math.floor(W / CELL));
@@ -343,40 +381,66 @@
         }
         ox = Math.floor((W - COLS * CELL) / 2);
         oy = Math.floor((H - ROWS * CELL) / 2);
+        rebuildBg();
       }
 
-      function cloneSegs(arr) {
-        return arr.map((s) => ({ x: s.x, y: s.y }));
+      function copySegs(src, dst) {
+        dst.length = src.length;
+        for (let i = 0; i < src.length; i += 1) {
+          if (dst[i]) {
+            dst[i].x = src[i].x;
+            dst[i].y = src[i].y;
+          } else {
+            dst[i] = { x: src[i].x, y: src[i].y };
+          }
+        }
       }
 
       function placeFood() {
         for (let tries = 0; tries < 200; tries += 1) {
           const fx = Math.floor(Math.random() * Math.max(1, COLS - 2)) + 1;
           const fy = Math.floor(Math.random() * Math.max(1, ROWS - 2)) + 1;
-          if (!snake.some((s) => s.x === fx && s.y === fy)) {
-            food = { x: fx, y: fy };
+          let occupied = false;
+          for (let i = 0; i < snake.length; i += 1) {
+            if (snake[i].x === fx && snake[i].y === fy) { occupied = true; break; }
+          }
+          if (!occupied) {
+            food.x = fx;
+            food.y = fy;
             return;
           }
         }
-        food = { x: Math.min(COLS - 1, 1), y: Math.min(ROWS - 1, 1) };
+        food.x = Math.min(COLS - 1, 1);
+        food.y = Math.min(ROWS - 1, 1);
       }
 
-      function setDirection(name) {
+      function queueDirection(name) {
         if (!alive) return;
-        if (name === 'up' && dir.y !== 1) nextDir = { x: 0, y: -1 };
-        else if (name === 'down' && dir.y !== -1) nextDir = { x: 0, y: 1 };
-        else if (name === 'left' && dir.x !== 1) nextDir = { x: -1, y: 0 };
-        else if (name === 'right' && dir.x !== -1) nextDir = { x: 1, y: 0 };
+        let cand = null;
+        if (name === 'up') cand = { x: 0, y: -1 };
+        else if (name === 'down') cand = { x: 0, y: 1 };
+        else if (name === 'left') cand = { x: -1, y: 0 };
+        else if (name === 'right') cand = { x: 1, y: 0 };
+        if (!cand) return;
+
+        const ref = dirQueue.length > 0 ? dirQueue[dirQueue.length - 1] : dir;
+        if (cand.x === ref.x && cand.y === ref.y) return;
+        if (cand.x === -ref.x && cand.y === -ref.y) return;
+        if (dirQueue.length < 2) {
+          dirQueue.push(cand);
+        } else {
+          dirQueue[1] = cand;
+        }
       }
 
       onCanvasClick = () => { if (!alive) start(); };
-      onDirInput = (name) => setDirection(name);
+      onDirInput = queueDirection;
       onKeyPress = (k) => {
         if (k === ' ' && !alive) { start(); return; }
-        if (k === 'arrowup' || k === 'w') setDirection('up');
-        else if (k === 'arrowdown' || k === 's') setDirection('down');
-        else if (k === 'arrowleft' || k === 'a') setDirection('left');
-        else if (k === 'arrowright' || k === 'd') setDirection('right');
+        if (k === 'arrowup' || k === 'w') queueDirection('up');
+        else if (k === 'arrowdown' || k === 's') queueDirection('down');
+        else if (k === 'arrowleft' || k === 'a') queueDirection('left');
+        else if (k === 'arrowright' || k === 'd') queueDirection('right');
       };
 
       function start() {
@@ -384,6 +448,8 @@
         ROWS = Math.max(8, Math.floor(H / CELL));
         ox = Math.floor((W - COLS * CELL) / 2);
         oy = Math.floor((H - ROWS * CELL) / 2);
+        bgW = 0; // force clean bg rebuild on start
+        rebuildBg();
         const startX = Math.max(4, Math.min(COLS - 4, Math.floor(COLS / 2)));
         const startY = Math.max(2, Math.min(ROWS - 3, Math.floor(ROWS / 2)));
         snake = [
@@ -392,9 +458,9 @@
           { x: startX - 2, y: startY },
           { x: startX - 3, y: startY }
         ];
-        prevSnake = cloneSegs(snake);
+        copySegs(snake, prevSnake);
         dir = { x: 1, y: 0 };
-        nextDir = { x: 1, y: 0 };
+        dirQueue.length = 0;
         stepTimer = 0;
         alive = true;
         particles.length = 0;
@@ -410,39 +476,45 @@
         tick(dt) {
           syncGrid();
 
-          ctx.fillStyle = '#090a0f';
-          ctx.fillRect(0, 0, W, H);
+          // 1. Single GPU blit for checkerboard arena + border
+          ctx.drawImage(bgCanvas, 0, 0);
 
-          // 1. Dark checkerboard arena (centered inside canvas)
-          for (let r = 0; r < ROWS; r += 1) {
-            for (let c = 0; c < COLS; c += 1) {
-              ctx.fillStyle = (r + c) % 2 === 0 ? '#0a0c0e' : '#0f1215';
-              ctx.fillRect(ox + c * CELL, oy + r * CELL, CELL, CELL);
-            }
-          }
-
-          const interval = Math.max(0.058, 0.115 - Math.min(0.045, snake.length * 0.001));
+          const interval = Math.max(0.055, 0.1 - Math.min(0.042, snake.length * 0.001));
           if (alive) {
             stepTimer += dt;
             if (stepTimer >= interval) {
               stepTimer -= interval;
-              prevSnake = cloneSegs(snake);
-              dir = nextDir;
-              const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
-              if (head.x < 0 || head.x >= COLS || head.y < 0 || head.y >= ROWS || snake.some((s) => s.x === head.x && s.y === head.y)) {
+              copySegs(snake, prevSnake);
+              if (dirQueue.length > 0) {
+                dir = dirQueue.shift();
+              }
+              const headX = snake[0].x + dir.x;
+              const headY = snake[0].y + dir.y;
+              let hit = headX < 0 || headX >= COLS || headY < 0 || headY >= ROWS;
+              if (!hit) {
+                for (let i = 0; i < snake.length; i += 1) {
+                  if (snake[i].x === headX && snake[i].y === headY) { hit = true; break; }
+                }
+              }
+              if (hit) {
                 alive = false;
                 beep(130.81, 0.25);
                 spawnBurst(ox + snake[0].x * CELL + 10, oy + snake[0].y * CELL + 10, '#ff1744', 18, 190);
               } else {
-                snake.unshift(head);
-                if (head.x === food.x && head.y === food.y) {
+                const ate = headX === food.x && headY === food.y;
+                if (ate) {
+                  snake.unshift({ x: headX, y: headY });
                   setScore(score + 10);
                   beep(587.33, 0.12);
                   spawnBurst(ox + food.x * CELL + 10, oy + food.y * CELL + 10, '#ff1744', 12, 140);
                   placeFood();
-                  prevSnake.push({ ...prevSnake[prevSnake.length - 1] });
+                  const tailPrev = prevSnake[prevSnake.length - 1];
+                  prevSnake.push({ x: tailPrev.x, y: tailPrev.y });
                 } else {
-                  snake.pop();
+                  const tail = snake.pop();
+                  tail.x = headX;
+                  tail.y = headY;
+                  snake.unshift(tail);
                 }
               }
             }
@@ -455,40 +527,44 @@
           ctx.beginPath();
           ctx.arc(ax, ay, 7.5, 0, Math.PI * 2);
           ctx.fill();
-          // Apple specular shine
           ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
           ctx.beginPath();
           ctx.arc(ax - 2.3, ay - 2.3, 2.1, 0, Math.PI * 2);
           ctx.fill();
-          // Green leaf on top
           ctx.fillStyle = '#22c55e';
           ctx.beginPath();
           ctx.ellipse(ax + 1.5, ay - 8, 4, 2.2, -0.55, 0, Math.PI * 2);
           ctx.fill();
 
-          // 3. Smooth 60fps Interpolated Rounded Snake Body + Expressive Eyes
+          // 3. Zero-alloc 60fps Interpolated Rounded Snake Body + Expressive Eyes
           const t = alive ? Math.min(1, stepTimer / interval) : 1;
-          const pts = snake.map((seg, i) => {
+          const len = snake.length;
+          pts.length = len;
+          for (let i = 0; i < len; i += 1) {
+            const seg = snake[i];
             const p = prevSnake[i] || seg;
-            return {
-              x: ox + (p.x + (seg.x - p.x) * t) * CELL + CELL / 2,
-              y: oy + (p.y + (seg.y - p.y) * t) * CELL + CELL / 2
-            };
-          });
+            const px = ox + (p.x + (seg.x - p.x) * t) * CELL + CELL / 2;
+            const py = oy + (p.y + (seg.y - p.y) * t) * CELL + CELL / 2;
+            if (pts[i]) {
+              pts[i].x = px;
+              pts[i].y = py;
+            } else {
+              pts[i] = { x: px, y: py };
+            }
+          }
 
-          if (pts.length >= 2) {
+          if (len >= 2) {
             ctx.lineCap = 'round';
             ctx.lineJoin = 'round';
             ctx.strokeStyle = '#00e5ff';
             ctx.lineWidth = CELL - 3;
             ctx.beginPath();
             ctx.moveTo(pts[0].x, pts[0].y);
-            for (let i = 1; i < pts.length; i += 1) {
+            for (let i = 1; i < len; i += 1) {
               ctx.lineTo(pts[i].x, pts[i].y);
             }
             ctx.stroke();
 
-            // Subtle inner highlight along spine
             ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
             ctx.lineWidth = 4;
             ctx.stroke();
@@ -514,11 +590,6 @@
             ctx.beginPath(); ctx.arc(e1x + dir.x * 0.9, e1y + dir.y * 0.9, 1.35, 0, Math.PI * 2); ctx.fill();
             ctx.beginPath(); ctx.arc(e2x + dir.x * 0.9, e2y + dir.y * 0.9, 1.35, 0, Math.PI * 2); ctx.fill();
           }
-
-          // Crisp cyan arena border
-          ctx.strokeStyle = '#00e5ff';
-          ctx.lineWidth = 2;
-          ctx.strokeRect(ox + 1, oy + 1, COLS * CELL - 2, ROWS * CELL - 2);
 
           updateAndDrawParticles(dt);
           if (!alive) drawOverlayText(`Score: ${score}`, 'Tap canvas or press Space to play again');
@@ -885,7 +956,6 @@
       onKeyPress = null;
       onDirInput = null;
       swipeOrigin = null;
-      swipeHandled = false;
       if (snakeControls) snakeControls.hidden = true;
       keys.clear();
     }
@@ -989,20 +1059,19 @@
 
     // Canvas pointer, swipe & keyboard listeners
     canvas.addEventListener('pointermove', (e) => {
-      const rect = canvas.getBoundingClientRect();
-      if (rect.width <= 0 || rect.height <= 0) return;
-      mouseX = ((e.clientX - rect.left) / rect.width) * W;
-      mouseY = ((e.clientY - rect.top) / rect.height) * H;
-      if (pointerDown && swipeOrigin && !swipeHandled && typeof onDirInput === 'function') {
+      const rect = cachedRect || updateCachedRect();
+      if (rect) {
+        mouseX = ((e.clientX - rect.left) / rect.width) * W;
+        mouseY = ((e.clientY - rect.top) / rect.height) * H;
+      }
+      if (pointerDown && swipeOrigin && typeof onDirInput === 'function') {
         const dx = e.clientX - swipeOrigin.x;
         const dy = e.clientY - swipeOrigin.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist >= 18) {
-          swipeHandled = true;
-          swipeOrigin = { x: e.clientX, y: e.clientY };
+        if (Math.abs(dx) >= 12 || Math.abs(dy) >= 12) {
+          swipeOrigin.x = e.clientX;
+          swipeOrigin.y = e.clientY;
           if (Math.abs(dx) > Math.abs(dy)) onDirInput(dx > 0 ? 'right' : 'left');
           else onDirInput(dy > 0 ? 'down' : 'up');
-          swipeHandled = false;
         }
       }
     }, { passive: true });
@@ -1010,9 +1079,8 @@
     canvas.addEventListener('pointerdown', (e) => {
       pointerDown = true;
       swipeOrigin = { x: e.clientX, y: e.clientY };
-      swipeHandled = false;
-      const rect = canvas.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0) {
+      const rect = updateCachedRect();
+      if (rect) {
         mouseX = ((e.clientX - rect.left) / rect.width) * W;
         mouseY = ((e.clientY - rect.top) / rect.height) * H;
       }
@@ -1035,16 +1103,15 @@
     window.addEventListener('pointerup', () => {
       pointerDown = false;
       swipeOrigin = null;
-      swipeHandled = false;
     });
     window.addEventListener('pointercancel', () => {
       pointerDown = false;
       swipeOrigin = null;
-      swipeHandled = false;
     });
     window.addEventListener('resize', () => {
       if (!stage.hidden && activeId && activeId !== 'echo') {
         syncCanvasSize();
+        updateCachedRect();
       }
     });
 
@@ -1052,6 +1119,7 @@
       const canvasRo = new ResizeObserver(() => {
         if (!stage.hidden && activeId && activeId !== 'echo') {
           syncCanvasSize();
+          updateCachedRect();
         }
       });
       canvasRo.observe(canvasWrap);
