@@ -15,6 +15,8 @@
     const bestEl = document.getElementById('arcadeBest');
     const fpsEl = document.getElementById('arcadeFps');
     const hintEl = document.getElementById('arcadeHint');
+    const snakeControls = document.getElementById('snakeTouchControls');
+    const snakePadBtns = snakeControls ? Array.from(snakeControls.querySelectorAll('[data-snake-dir]')) : [];
     const cardBtns = Array.from(document.querySelectorAll('[data-launch-game]'));
 
     if (!lobby || !stage || !canvas) return { stop: () => { } };
@@ -57,6 +59,9 @@
     let pointerDown = false;
     let onCanvasClick = null;
     let onKeyPress = null;
+    let onDirInput = null;
+    let swipeOrigin = null;
+    let swipeHandled = false;
 
     function beep(freq, dur = 0.14) {
       if (typeof playNote === 'function') playNote(freq, dur, 0.14);
@@ -314,42 +319,79 @@
     // ================= GAME 2: APPLE AND SNAKE =================
     function createNeonSnake() {
       const CELL = 20;
-      const COLS = Math.floor(W / CELL);
-      const ROWS = Math.floor(H / CELL);
+      let COLS = Math.max(8, Math.floor(W / CELL));
+      let ROWS = Math.max(8, Math.floor(H / CELL));
+      let ox = Math.floor((W - COLS * CELL) / 2);
+      let oy = Math.floor((H - ROWS * CELL) / 2);
       let snake = [];
       let prevSnake = [];
       let dir = { x: 1, y: 0 };
       let nextDir = { x: 1, y: 0 };
-      let food = { x: 20, y: 10 };
+      let food = { x: 10, y: 10 };
       let stepTimer = 0;
       let alive = true;
+
+      function syncGrid() {
+        const nextCols = Math.max(8, Math.floor(W / CELL));
+        const nextRows = Math.max(8, Math.floor(H / CELL));
+        if (nextCols !== COLS || nextRows !== ROWS) {
+          COLS = nextCols;
+          ROWS = nextRows;
+          if (food.x >= COLS - 1 || food.y >= ROWS - 1 || food.x < 1 || food.y < 1) {
+            placeFood();
+          }
+        }
+        ox = Math.floor((W - COLS * CELL) / 2);
+        oy = Math.floor((H - ROWS * CELL) / 2);
+      }
 
       function cloneSegs(arr) {
         return arr.map((s) => ({ x: s.x, y: s.y }));
       }
 
       function placeFood() {
-        while (true) {
-          const fx = Math.floor(Math.random() * (COLS - 2)) + 1;
-          const fy = Math.floor(Math.random() * (ROWS - 2)) + 1;
+        for (let tries = 0; tries < 200; tries += 1) {
+          const fx = Math.floor(Math.random() * Math.max(1, COLS - 2)) + 1;
+          const fy = Math.floor(Math.random() * Math.max(1, ROWS - 2)) + 1;
           if (!snake.some((s) => s.x === fx && s.y === fy)) {
             food = { x: fx, y: fy };
-            break;
+            return;
           }
         }
+        food = { x: Math.min(COLS - 1, 1), y: Math.min(ROWS - 1, 1) };
+      }
+
+      function setDirection(name) {
+        if (!alive) return;
+        if (name === 'up' && dir.y !== 1) nextDir = { x: 0, y: -1 };
+        else if (name === 'down' && dir.y !== -1) nextDir = { x: 0, y: 1 };
+        else if (name === 'left' && dir.x !== 1) nextDir = { x: -1, y: 0 };
+        else if (name === 'right' && dir.x !== -1) nextDir = { x: 1, y: 0 };
       }
 
       onCanvasClick = () => { if (!alive) start(); };
+      onDirInput = (name) => setDirection(name);
       onKeyPress = (k) => {
         if (k === ' ' && !alive) { start(); return; }
-        if ((k === 'arrowup' || k === 'w') && dir.y !== 1) nextDir = { x: 0, y: -1 };
-        else if ((k === 'arrowdown' || k === 's') && dir.y !== -1) nextDir = { x: 0, y: 1 };
-        else if ((k === 'arrowleft' || k === 'a') && dir.x !== 1) nextDir = { x: -1, y: 0 };
-        else if ((k === 'arrowright' || k === 'd') && dir.x !== -1) nextDir = { x: 1, y: 0 };
+        if (k === 'arrowup' || k === 'w') setDirection('up');
+        else if (k === 'arrowdown' || k === 's') setDirection('down');
+        else if (k === 'arrowleft' || k === 'a') setDirection('left');
+        else if (k === 'arrowright' || k === 'd') setDirection('right');
       };
 
       function start() {
-        snake = [{ x: 12, y: 10 }, { x: 11, y: 10 }, { x: 10, y: 10 }, { x: 9, y: 10 }];
+        COLS = Math.max(8, Math.floor(W / CELL));
+        ROWS = Math.max(8, Math.floor(H / CELL));
+        ox = Math.floor((W - COLS * CELL) / 2);
+        oy = Math.floor((H - ROWS * CELL) / 2);
+        const startX = Math.max(4, Math.min(COLS - 4, Math.floor(COLS / 2)));
+        const startY = Math.max(2, Math.min(ROWS - 3, Math.floor(ROWS / 2)));
+        snake = [
+          { x: startX, y: startY },
+          { x: startX - 1, y: startY },
+          { x: startX - 2, y: startY },
+          { x: startX - 3, y: startY }
+        ];
         prevSnake = cloneSegs(snake);
         dir = { x: 1, y: 0 };
         nextDir = { x: 1, y: 0 };
@@ -363,18 +405,23 @@
 
       return {
         title: 'Apple and Snake',
-        hint: 'Steer with Arrow keys or WASD · Eat apples to grow',
+        hint: 'Swipe, use D-pad, Arrow keys, or WASD · Eat apples to grow',
         restart: start,
         tick(dt) {
-          // 1. Dark checkerboard arena (like reference)
+          syncGrid();
+
+          ctx.fillStyle = '#090a0f';
+          ctx.fillRect(0, 0, W, H);
+
+          // 1. Dark checkerboard arena (centered inside canvas)
           for (let r = 0; r < ROWS; r += 1) {
             for (let c = 0; c < COLS; c += 1) {
               ctx.fillStyle = (r + c) % 2 === 0 ? '#0a0c0e' : '#0f1215';
-              ctx.fillRect(c * CELL, r * CELL, CELL, CELL);
+              ctx.fillRect(ox + c * CELL, oy + r * CELL, CELL, CELL);
             }
           }
 
-          const interval = Math.max(0.058, 0.105 - Math.min(0.042, snake.length * 0.001));
+          const interval = Math.max(0.058, 0.115 - Math.min(0.045, snake.length * 0.001));
           if (alive) {
             stepTimer += dt;
             if (stepTimer >= interval) {
@@ -385,13 +432,13 @@
               if (head.x < 0 || head.x >= COLS || head.y < 0 || head.y >= ROWS || snake.some((s) => s.x === head.x && s.y === head.y)) {
                 alive = false;
                 beep(130.81, 0.25);
-                spawnBurst(snake[0].x * CELL + 10, snake[0].y * CELL + 10, '#ff1744', 18, 190);
+                spawnBurst(ox + snake[0].x * CELL + 10, oy + snake[0].y * CELL + 10, '#ff1744', 18, 190);
               } else {
                 snake.unshift(head);
                 if (head.x === food.x && head.y === food.y) {
                   setScore(score + 10);
                   beep(587.33, 0.12);
-                  spawnBurst(food.x * CELL + 10, food.y * CELL + 10, '#ff1744', 12, 140);
+                  spawnBurst(ox + food.x * CELL + 10, oy + food.y * CELL + 10, '#ff1744', 12, 140);
                   placeFood();
                   prevSnake.push({ ...prevSnake[prevSnake.length - 1] });
                 } else {
@@ -402,8 +449,8 @@
           }
 
           // 2. Realistic Apple Food
-          const ax = food.x * CELL + CELL / 2;
-          const ay = food.y * CELL + CELL / 2 + 1;
+          const ax = ox + food.x * CELL + CELL / 2;
+          const ay = oy + food.y * CELL + CELL / 2 + 1;
           ctx.fillStyle = '#ff1744';
           ctx.beginPath();
           ctx.arc(ax, ay, 7.5, 0, Math.PI * 2);
@@ -424,8 +471,8 @@
           const pts = snake.map((seg, i) => {
             const p = prevSnake[i] || seg;
             return {
-              x: (p.x + (seg.x - p.x) * t) * CELL + CELL / 2,
-              y: (p.y + (seg.y - p.y) * t) * CELL + CELL / 2
+              x: ox + (p.x + (seg.x - p.x) * t) * CELL + CELL / 2,
+              y: oy + (p.y + (seg.y - p.y) * t) * CELL + CELL / 2
             };
           });
 
@@ -471,10 +518,10 @@
           // Crisp cyan arena border
           ctx.strokeStyle = '#00e5ff';
           ctx.lineWidth = 2;
-          ctx.strokeRect(1, 1, W - 2, H - 2);
+          ctx.strokeRect(ox + 1, oy + 1, COLS * CELL - 2, ROWS * CELL - 2);
 
           updateAndDrawParticles(dt);
-          if (!alive) drawOverlayText(`Score: ${score}`, 'Click or press Space to play again');
+          if (!alive) drawOverlayText(`Score: ${score}`, 'Tap canvas or press Space to play again');
         }
       };
     }
@@ -836,6 +883,10 @@
       currentEngine = null;
       onCanvasClick = null;
       onKeyPress = null;
+      onDirInput = null;
+      swipeOrigin = null;
+      swipeHandled = false;
+      if (snakeControls) snakeControls.hidden = true;
       keys.clear();
     }
 
@@ -883,6 +934,7 @@
       if (canvasWrap) canvasWrap.hidden = false;
       if (echoPanel) echoPanel.hidden = true;
       if (restartBtn) restartBtn.hidden = false;
+      if (snakeControls) snakeControls.hidden = id !== 'snake';
       if (gamesWindow) gamesWindow.classList.add('is-playing-game');
       if (gamesBackdrop) gamesBackdrop.classList.add('is-game-fullscreen');
 
@@ -935,16 +987,30 @@
       });
     }
 
-    // Canvas pointer & keyboard listeners
+    // Canvas pointer, swipe & keyboard listeners
     canvas.addEventListener('pointermove', (e) => {
       const rect = canvas.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
       mouseX = ((e.clientX - rect.left) / rect.width) * W;
       mouseY = ((e.clientY - rect.top) / rect.height) * H;
+      if (pointerDown && swipeOrigin && !swipeHandled && typeof onDirInput === 'function') {
+        const dx = e.clientX - swipeOrigin.x;
+        const dy = e.clientY - swipeOrigin.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist >= 18) {
+          swipeHandled = true;
+          swipeOrigin = { x: e.clientX, y: e.clientY };
+          if (Math.abs(dx) > Math.abs(dy)) onDirInput(dx > 0 ? 'right' : 'left');
+          else onDirInput(dy > 0 ? 'down' : 'up');
+          swipeHandled = false;
+        }
+      }
     }, { passive: true });
 
     canvas.addEventListener('pointerdown', (e) => {
       pointerDown = true;
+      swipeOrigin = { x: e.clientX, y: e.clientY };
+      swipeHandled = false;
       const rect = canvas.getBoundingClientRect();
       if (rect.width > 0 && rect.height > 0) {
         mouseX = ((e.clientX - rect.left) / rect.width) * W;
@@ -953,7 +1019,29 @@
       if (typeof onCanvasClick === 'function') onCanvasClick(mouseX, mouseY);
     });
 
-    window.addEventListener('pointerup', () => { pointerDown = false; });
+    snakePadBtns.forEach((btn) => {
+      const dirName = btn.getAttribute('data-snake-dir');
+      btn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        if (typeof onDirInput === 'function' && dirName) onDirInput(dirName);
+        btn.classList.add('is-active');
+      });
+      const clearBtn = () => btn.classList.remove('is-active');
+      btn.addEventListener('pointerup', clearBtn);
+      btn.addEventListener('pointercancel', clearBtn);
+      btn.addEventListener('pointerleave', clearBtn);
+    });
+
+    window.addEventListener('pointerup', () => {
+      pointerDown = false;
+      swipeOrigin = null;
+      swipeHandled = false;
+    });
+    window.addEventListener('pointercancel', () => {
+      pointerDown = false;
+      swipeOrigin = null;
+      swipeHandled = false;
+    });
     window.addEventListener('resize', () => {
       if (!stage.hidden && activeId && activeId !== 'echo') {
         syncCanvasSize();

@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://db.onlinewebfonts.com" crossorigin>
   <link rel="preload" as="image" href="./assets/ayush-portrait.webp?v=14" type="image/webp" fetchpriority="high">
-  <link rel="preload" as="style" href="./css/style.min.css?v=4">
-  <link rel="stylesheet" href="./css/style.min.css?v=4">
+  <link rel="preload" as="style" href="./css/style.min.css?v=5">
+  <link rel="stylesheet" href="./css/style.min.css?v=5">
   <link
     href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&family=Caprasimo&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
     rel="stylesheet" media="print" onload="this.media='all'">
@@ -863,6 +863,13 @@
             </div>
           </div>
 
+          <div class="snake-touch-controls" id="snakeTouchControls" aria-label="Snake direction controls" hidden>
+            <button type="button" class="snake-pad-btn snake-pad-up" data-snake-dir="up" aria-label="Move up">▲</button>
+            <button type="button" class="snake-pad-btn snake-pad-left" data-snake-dir="left" aria-label="Move left">◀</button>
+            <button type="button" class="snake-pad-btn snake-pad-down" data-snake-dir="down" aria-label="Move down">▼</button>
+            <button type="button" class="snake-pad-btn snake-pad-right" data-snake-dir="right" aria-label="Move right">▶</button>
+          </div>
+
           <p class="arcade-hint mono-meta" id="arcadeHint"></p>
         </div>
       </div>
@@ -1080,7 +1087,7 @@
     </footer>
   </aside>
 
-  <script src="./js/arcade.min.js?v=2" defer></script>
+  <script src="./js/arcade.js?v=3" defer></script>
   <script src="./js/main.min.js?v=2" defer></script>
   <script src="./js/chatbot.min.js?v=2" defer></script>
 </body>

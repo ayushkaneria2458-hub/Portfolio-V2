@@ -4110,6 +4110,90 @@ body.theme-light .pw-heading-green {
   color: var(--text-muted);
 }
 
+/* Mobile / Tablet Touch D-Pad for Apple and Snake */
+.snake-touch-controls {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 2px;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.snake-touch-controls[hidden] {
+  display: none !important;
+}
+
+.snake-pad-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 46px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(24, 24, 27, 0.92);
+  color: #ededed;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.08s ease, background-color 0.08s ease, border-color 0.08s ease, color 0.08s ease;
+}
+
+.snake-pad-btn:active,
+.snake-pad-btn.is-active {
+  transform: scale(0.93);
+  background: rgba(200, 240, 77, 0.18);
+  border-color: #c8f04d;
+  color: #c8f04d;
+}
+
+body.theme-light .snake-pad-btn {
+  border-color: rgba(17, 17, 20, 0.14);
+  background: rgba(255, 255, 255, 0.94);
+  color: #111114;
+}
+
+body.theme-light .snake-pad-btn:active,
+body.theme-light .snake-pad-btn.is-active {
+  background: rgba(77, 124, 15, 0.14);
+  border-color: #4d7c0f;
+  color: #3f6212;
+}
+
+@media (max-width: 1024px), (pointer: coarse) {
+  .snake-touch-controls:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(3, 52px);
+    grid-template-rows: repeat(2, 46px);
+    gap: 8px;
+  }
+
+  .snake-pad-up {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .snake-pad-left {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .snake-pad-down {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .snake-pad-right {
+    grid-column: 3;
+    grid-row: 2;
+  }
+}
+
 /* Fullscreen Game Stage Mode */
 .projects-modal-backdrop.is-game-fullscreen {
   padding: 0;
