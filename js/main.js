@@ -1643,3 +1643,59 @@ document.addEventListener('DOMContentLoaded', () => {
   fallbackTimer = setTimeout(dismissLoader, 10000);
   scheduleLoaderTimeout(typePreTitle, 300);
 });
+
+// ===== Mobile-Only Expanding Glass Pill Dock Controller =====
+(function initMobilePillDock() {
+  const wrap = document.getElementById('mobileDockWrap');
+  const backdrop = document.getElementById('mobileDockBackdrop');
+  const menu = document.getElementById('mobileDockMenu');
+  const plusBtn = document.getElementById('mobileDockPlus');
+  const themeLabel = document.getElementById('mdThemeLabel');
+  if (!wrap || !plusBtn || !menu) return;
+
+  let isOpen = false;
+
+  function syncThemeLabel() {
+    if (!themeLabel) return;
+    themeLabel.textContent = document.body.classList.contains('theme-light') ? 'Dark' : 'Light';
+  }
+
+  function setOpen(next) {
+    isOpen = Boolean(next);
+    wrap.classList.toggle('is-open', isOpen);
+    if (backdrop) backdrop.classList.toggle('is-open', isOpen);
+    plusBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    plusBtn.setAttribute('aria-label', isOpen ? 'Close menu' : 'More options');
+    menu.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+  }
+
+  plusBtn.addEventListener('click', () => setOpen(!isOpen));
+  if (backdrop) backdrop.addEventListener('click', () => setOpen(false));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen) setOpen(false);
+  });
+
+  // Delegate triggers to the existing desktop dock buttons so all animations/modals stay identical
+  wrap.querySelectorAll('[data-md-trigger]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-md-trigger');
+      setOpen(false);
+      const target = targetId ? document.getElementById(targetId) : null;
+      if (target) target.click();
+      if (targetId === 'themeToggleBtn') requestAnimationFrame(syncThemeLabel);
+    });
+  });
+
+  // Close expanded menu after tapping any section/social link
+  wrap.querySelectorAll('a.md-tile, a.md-btn').forEach((link) => {
+    link.addEventListener('click', () => setOpen(false));
+  });
+
+  // Collapse automatically if viewport resizes above mobile breakpoint
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 768 && isOpen) setOpen(false);
+  }, { passive: true });
+
+  syncThemeLabel();
+})();
